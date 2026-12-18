@@ -133,7 +133,7 @@ async function callLLM(messages) {
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${API_KEY}` },
     // deepseek-flash thinks by default, and he wants it on (2026-10-25). In thinking mode max_tokens also counts the
     // reasoning, so it is left at the API default (64K; 6000 would cut the JSON off), and temperature has no effect.
-    // Generation starts at 09:35 and the issue goes out at 10:00: two tries of up to 10 minutes each fit.
+    // Generation starts at 09:05 and the issue goes out at 09:30: two tries of up to 10 minutes each fit.
     body: JSON.stringify({ model: MODEL, messages, response_format: { type: 'json_object' } }),
     signal: AbortSignal.timeout(600000),
   });

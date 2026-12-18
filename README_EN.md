@@ -2,12 +2,11 @@
 
 # AI Signal
 
-**An AI briefing, planned daily for 10:00 Beijing time and readable in a few minutes.**
+**An AI briefing, planned daily for 09:30 Beijing time and readable in a few minutes.**
 
-> Hundreds of AI updates arrive every day. The hard part isn't seeing them; it's telling which are credible and which are worth reading. I also want to know about good GitHub projects early, and what problem each one solves. So it reads everything for me each morning.
-> — Qin Xujun
+This fork syncs [qinxujunai/ai-signal](https://github.com/qinxujunai/ai-signal), preserving its editorial and scheduling systems with delivery changed to 09:30.
 
-🌐 **[qinxujunai.github.io/ai-signal](https://qinxujunai.github.io/ai-signal/)** · [Today](https://qinxujunai.github.io/ai-signal/latest/) · [Archive](https://qinxujunai.github.io/ai-signal/archive/) · [RSS](https://qinxujunai.github.io/ai-signal/feed.xml) · [Changelog](CHANGELOG.md)
+🌐 **[blog.popucui.com/ai-signal](https://blog.popucui.com/ai-signal/)** · [Latest](https://blog.popucui.com/ai-signal/latest/) · [Archive](https://blog.popucui.com/ai-signal/archive/) · [RSS](https://blog.popucui.com/ai-signal/feed.xml) · [Changelog](CHANGELOG.md)
 
 ## What it reads
 AI builders on X, Hacker News, Techmeme, Reddit (via [AINews](https://www.latent.space/s/ainews)), Hugging Face papers and trending models, GitHub Trending, Product Hunt, lab blogs (OpenAI, Anthropic, Google DeepMind, Qwen and more), and Chinese tech media. Collection and selection counts vary; each issue reports its actual counts.
@@ -27,7 +26,7 @@ AI builders on X, Hacker News, Techmeme, Reddit (via [AINews](https://www.latent
 - **Graceful fallback:** without the model, the issue is built from ranked sources and says so; a failed source is named in the footer. Scheduling, delivery or publication can still fail, so a daily issue is not guaranteed.
 
 ## How it arrives on time
-GitHub's scheduler can start a job hours late (a 09:41 run started at 14:32 on 2026-10-22) and drops most runs (3–5 of 22 a day start; none on the morning of 2026-11-03). So the run that sends an issue sets an alarm for the next day: it dispatches the next run (`scripts/relay.js`), whose first job waits 22 h 10 min in the environment `daily-wake` (a wait timer, no runner held) and starts around 08:10 Beijing time. The cron stays as a backup, every 20 minutes from 04:07 to 09:47. Whichever run starts first claims the day, collects and edits at 09:35, and sends at exactly 10:00:00. Later runs see the issue and stop; a run that only starts after 10:00 sends at once. To stop the alarms, cancel the waiting "relay for <date>" run.
+GitHub's scheduler can start a job hours late (a 09:41 run started at 14:32 on 2026-10-22) and drops most runs (3–5 of 22 a day start; none on the morning of 2026-11-03). So the run that sends an issue sets an alarm for the next day: it dispatches the next run (`scripts/relay.js`), whose first job waits 22 h 10 min in the environment `daily-wake` (a wait timer, no runner held) and starts around 07:40 Beijing time. The cron stays as a backup, every 20 minutes from 04:07 to 09:17. Whichever run starts first claims the day, collects and edits at 09:05, and sends at exactly 09:30:00. Later runs see the issue and stop; a run that only starts after 09:30 sends at once. To stop the alarms, cancel the waiting "relay for <date>" run.
 
 ## Setup
 Secrets: `DEEPSEEK_API_KEY`, `QQ_EMAIL`, `QQ_SMTP_AUTH`, `AI_SIGNAL_CONFIG` (contents of `config.example.json`). Addresses live only in secrets; neither the code nor the logs print them.

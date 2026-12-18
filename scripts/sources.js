@@ -5,7 +5,7 @@ import { XMLParser } from 'fast-xml-parser';
 import * as cheerio from 'cheerio';
 
 export const HOURS = 3600 * 1000;
-const UA = 'Mozilla/5.0 (compatible; AI-Signal/4.0; +https://github.com/qinxujunai/ai-signal)';
+const UA = 'Mozilla/5.0 (compatible; AI-Signal/4.0; +https://github.com/popucui/ai-signal)';
 
 // Word-boundary match, so "said" or "maintain" never count as "ai".
 export const AI_RE = /\b(ai|a\.i\.|llms?|gpt[-\w.]*|claude|gemini|llama|mistral|qwen|deepseek|openai|anthropic|agentic|agents?|transformers?|diffusion|neural|machine learning|ml|rag|inference|fine-?tun\w*|embeddings?|copilot|cursor|chatgpt|reasoning model|foundation model|multimodal|vlm|mcp|nvidia|gpus?)\b/i;

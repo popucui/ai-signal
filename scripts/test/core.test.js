@@ -9,8 +9,8 @@ test('clock: Beijing date and milliseconds until a Beijing time', () => {
   // 2026-10-22 00:00 UTC = 08:00 Beijing
   const now = new Date('2026-10-22T00:00:00Z');
   assert.equal(beijingDate(now), '2026-10-22');
-  assert.equal(msUntil('09:35', now), 95 * 60_000);
-  assert.equal(msUntil('10:00', now), 120 * 60_000);
+  assert.equal(msUntil('09:05', now), 65 * 60_000);
+  assert.equal(msUntil('09:30', now), 90 * 60_000);
   assert.equal(msUntil('07:00', now), 0, 'past times return 0');
   // 23:30 UTC on the 21st is already the 22nd in Beijing
   assert.equal(beijingDate(new Date('2026-10-21T23:30:00Z')), '2026-10-22');
@@ -18,12 +18,12 @@ test('clock: Beijing date and milliseconds until a Beijing time', () => {
 });
 
 test('feeds: RSS and Atom items with decoded titles', () => {
-  const rss = '<rss><item><title><![CDATA[A &amp; B]]></title><link>https://x.dev/a</link><pubDate>Wed, 21 Oct 2026 10:00:00 GMT</pubDate><description>&lt;p&gt;Hi&lt;/p&gt;</description></item></rss>';
+  const rss = '<rss><item><title><![CDATA[A &amp; B]]></title><link>https://x.dev/a</link><pubDate>Wed, 21 Oct 2026 09:30:00 GMT</pubDate><description>&lt;p&gt;Hi&lt;/p&gt;</description></item></rss>';
   const [i] = parseFeed(rss);
   assert.equal(i.title, 'A & B');
   assert.equal(i.url, 'https://x.dev/a');
   assert.equal(i.summary, 'Hi');
-  assert.equal(i.publishedAt, '2026-10-21T10:00:00.000Z');
+  assert.equal(i.publishedAt, '2026-10-21T09:30:00.000Z');
   const atom = '<feed><entry><title>T</title><link href="https://y.dev/b"/><updated>2026-10-21T00:00:00Z</updated></entry></feed>';
   assert.equal(parseFeed(atom)[0].url, 'https://y.dev/b');
 });
@@ -123,7 +123,7 @@ test('the self-contained check catches remote fonts, imports, images, frames and
     '<html><body><script src="https://x.test/a.js"></script></body></html>',
   ];
   for (const html of bad) assert.throws(() => assertSelfContained(html), /./, html);
-  assert.doesNotThrow(() => assertSelfContained(page('<link rel="icon" href="data:image/svg+xml,%3Csvg/%3E"><link rel="canonical" href="https://qinxujunai.github.io/ai-signal/"><style>a{color:red}</style>')));
+  assert.doesNotThrow(() => assertSelfContained(page('<link rel="icon" href="data:image/svg+xml,%3Csvg/%3E"><link rel="canonical" href="https://blog.popucui.com/ai-signal/"><style>a{color:red}</style>')));
 });
 
 const issue = {
@@ -175,11 +175,11 @@ test('website: product page, latest, archive and an Atom feed', async () => {
   assert.ok(landing.includes('测试头条 &lt;b&gt;') && landing.includes('阅读最新一期') && landing.includes('href="latest/"'));
   assert.ok(!landing.includes('今天这期'), 'latest/ is the newest issue, which before the morning send is yesterday\'s: never call it today\'s');
   assert.ok(landing.includes('从 97 条新内容里选了 9 条') && landing.includes('Techmeme 6 · Reddit 10') && landing.includes('当天没取到：Techmeme'), 'the hero shows the latest issue and its real numbers');
-  assert.ok(landing.includes('网页存档从 10 月 21 日起，已连续 2 期') && !landing.includes('创刊'), 'the run length is read from the archive');
-  assert.ok(landing.includes('每天约 97 条候选内容') && landing.includes('平均每天有 97 条候选内容') && landing.includes('入选 9 条'), 'daily volume is averaged from the archived issues, not typed in');
+  assert.ok(landing.includes('网页存档含上游项目的 2 期历史简报') && !landing.includes('创刊'), 'the imported archive is not claimed as this fork\'s publishing streak');
+  assert.ok(landing.includes('平均每天有 97 条候选内容') && landing.includes('入选 9 条'), 'daily volume is averaged from the archived issues, not typed in');
   assert.ok(!landing.includes('21 年'), 'no age that turns false by itself');
   for (const part of ['为什么做', '怎么解决', '参考了谁', '信源从哪来', 'AI 怎么挑', '技术架构', '为什么选它', '写错了怎么办']) assert.ok(landing.includes(part), `homepage covers ${part}`);
-  assert.ok(landing.includes('计划每天 10:00') && landing.includes('可能延迟'), 'the site does not guarantee publishing time');
+  assert.ok(landing.includes('计划每天 09:30') && landing.includes('可能延迟'), 'the site does not guarantee publishing time');
   assert.ok(landing.includes('不等于已核实') && landing.includes('没有人工编辑') && !landing.includes('不断供'), 'source and reliability claims are limited');
   assert.ok(landing.includes('deepseek-flash') && landing.includes('DeepSeek-V4.1-Flash') && landing.includes('选稿三问') && landing.includes('GitHub Actions'), 'homepage names the real model, its rules and the pipeline');
   // What the model really sees: titles and short summaries, not articles. These two guards were in the previous page; keep them.
@@ -191,8 +191,8 @@ test('website: product page, latest, archive and an Atom feed', async () => {
   assert.ok(!copy.includes('你'), 'the page does not address the reader as 你');
   assert.ok(!/赋能|打造|极致|顶级|助力|颠覆/.test(copy), 'no hype words');
   const checkedEmail = renderIssue(issue, meta, { mode: 'email' });
-  assert.ok(checkedEmail.includes('不代表事实已核实') && !checkedEmail.includes('每天北京时间 10:00 送达'), 'signals and delivery claims are qualified');
-  assert.ok(!landing.includes('10:00 整发出邮件'));
+  assert.ok(checkedEmail.includes('不代表事实已核实') && !checkedEmail.includes('每天北京时间 09:30 送达'), 'signals and delivery claims are qualified');
+  assert.ok(!landing.includes('09:30 整发出邮件'));
   assert.ok(landing.includes('prefers-color-scheme:dark'), 'follows the system dark mode');
   // The only script allowed: the back link to the author's personal site (scripts/back.js).
   const { BACK_SCRIPT } = await import('../back.js');
@@ -219,7 +219,7 @@ test('website: product page, latest, archive and an Atom feed', async () => {
   const feed = new XMLParser({ ignoreAttributes: false }).parse(await readFile(join(dir, 'feed.xml'), 'utf-8')).feed;
   const entries = [].concat(feed.entry);
   assert.deepEqual(entries.map((e) => e.title), ['测试头条 <b>', '昨天的头条'], 'newest first');
-  assert.equal(entries[0].updated, '2026-10-22T02:13:59.000Z', 'feed uses the recorded content update time, not a fixed 10:00');
+  assert.equal(entries[0].updated, '2026-10-22T02:13:59.000Z', 'feed uses the recorded content update time, not a fixed 09:30');
   assert.equal(feed.updated, '2026-10-23T02:00:00.000Z', 'later corrections to an older issue update the feed');
   const { entryFromArchive } = await import('../site.js');
   assert.equal(entryFromArchive('<h1>old</h1>', '2026-10-20').updated, '2026-10-20T00:00:00Z', 'unrecorded old issues use a date-only placeholder');
@@ -243,8 +243,8 @@ test('product page: degraded issues, a single issue, gaps and an old latest.json
     assertSelfContained(renderLanding(data, opts).replace(/<script>[\s\S]*?<\/script>/g, ''), name);
   }
   const degraded = renderLanding(...cases.degraded);
-  assert.ok(degraded.includes('模型当天不可用') && degraded.includes('共 1 期') && !degraded.includes('一天没断'), 'a degraded day and a single issue are described as what they are');
-  assert.ok(renderLanding(...cases.gap).includes('共 2 期') && !renderLanding(...cases.gap).includes('一天没断'), 'a gap in the archive is not called unbroken');
+  assert.ok(degraded.includes('模型当天不可用') && degraded.includes('上游项目的 1 期历史简报') && !degraded.includes('一天没断'), 'a degraded day and imported archive are described as what they are');
+  assert.ok(renderLanding(...cases.gap).includes('上游项目的 2 期历史简报') && !renderLanding(...cases.gap).includes('一天没断'), 'an imported gap is not called an unbroken fork streak');
   assert.ok(!renderLanding(...cases.old).includes('当期来源'), 'no source line without per-source counts');
   assert.ok(renderLanding(...cases.nulls).includes('每天几十条候选内容'), 'without archive averages the page makes no number up');
 });

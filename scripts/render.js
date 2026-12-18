@@ -17,8 +17,8 @@ const C = {
 };
 const FONT = "-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif";
 const DISPLAY = "-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif";
-const REPO = 'https://github.com/qinxujunai/ai-signal';
-const WEB = 'https://qinxujunai.github.io/ai-signal/';
+const REPO = 'https://github.com/popucui/ai-signal';
+const WEB = 'https://blog.popucui.com/ai-signal/';
 const NUM = 'font-variant-numeric:tabular-nums;';
 
 // Headings keep the table layout's look; they only give the web page (and screen readers) an outline.
@@ -117,7 +117,7 @@ export function sourceSummary(s = {}) {
   ].filter(Boolean).join(' · ');
 }
 
-export function renderIssue(issue, meta, { mode = 'email', base = '' } = {}) {
+export function renderIssue(issue, meta, { mode = 'email', base = '', webBase = WEB } = {}) {
   const web = mode === 'web';
   // Web editions live in latest/ and archive/; `base` leads back to the site root.
   const minutes = Math.max(2, Math.round(meta.picked * 0.18));
@@ -226,9 +226,9 @@ export function renderIssue(issue, meta, { mode = 'email', base = '' } = {}) {
       <div style="height:1px;line-height:1px;font-size:0;background:${C.line};">&nbsp;</div>
       <div style="font-size:12px;line-height:1.8;color:${C.muted};margin-top:16px;">
         信号强度 ${dots(3)}：根据来源关联和社区热度估算，不代表事实已核实。<br>
-        AI Signal 计划每天北京时间 10:00 发布，可能延迟。今天的来源：${esc(sourceLine)}。${issue.degraded ? '本期依据现有来源生成' : '由 DeepSeek 按编辑标准挑选'}，摘要可能遗漏细节，请结合来源阅读。${missing}
+        AI Signal 计划每天北京时间 09:30 发布，可能延迟。今天的来源：${esc(sourceLine)}。${issue.degraded ? '本期依据现有来源生成' : '由 DeepSeek 按编辑标准挑选'}，摘要可能遗漏细节，请结合来源阅读。${missing}
       </div>
-      <div style="font-size:12px;margin-top:12px;">${web ? a(`${base}archive/`, '往期 ›') : a(`${WEB}archive/${meta.ymd}.html`, '网页版 ›')}&nbsp;&nbsp; ${a(`${WEB}archive/`, '全部往期 ›')}&nbsp;&nbsp; ${a(`${WEB}#subscribe`, '订阅 ›')}&nbsp;&nbsp; ${a(REPO, '源码 ›')}</div>
+      <div style="font-size:12px;margin-top:12px;">${web ? a(`${base}archive/`, '往期 ›') : a(`${webBase}archive/${meta.ymd}.html`, '网页版 ›')}&nbsp;&nbsp; ${a(`${webBase}archive/`, '全部往期 ›')}&nbsp;&nbsp; ${a(`${webBase}#subscribe`, '订阅 ›')}&nbsp;&nbsp; ${a(REPO, '源码 ›')}</div>
     </td></tr>
   </table>
 </td></tr>

@@ -8,18 +8,19 @@
 
 import { readFile, writeFile, readdir, mkdir } from 'fs/promises';
 import { join } from 'path';
+import { existsSync } from 'fs';
 import { renderIssue, renderArchive } from './render.js';
-import { renderLanding, renderFeed, entryFromArchive } from './site.js';
+import { renderLanding, renderFeed, entryFromArchive, SITE } from './site.js';
 
 // `landing` is injectable for tests only.
 export async function publishWeb(webDir, issue, meta, { landing = renderLanding } = {}) {
   await mkdir(join(webDir, 'archive'), { recursive: true });
   await mkdir(join(webDir, 'latest'), { recursive: true });
-  const page = renderIssue(issue, meta, { mode: 'web', base: '../' });
+  const page = renderIssue(issue, meta, { mode: 'web', base: '../', webBase: SITE });
   await writeFile(join(webDir, 'latest', 'index.html'), page, 'utf-8');
   await writeFile(join(webDir, 'archive', `${meta.ymd}.html`), page, 'utf-8');
   const data = latestJson(issue, meta);
-  await writeFile(join(webDir, 'latest.json'), JSON.stringify(data, null, 2) + '\n', 'utf-8');
+  await writeFile(join(webDir, 'latest.json'), JSON.stringify({ ...data, url: `${SITE}archive/${meta.ymd}.html` }, null, 2) + '\n', 'utf-8');
 
   const dates = await archiveDates(webDir);
   await writeFile(join(webDir, 'archive', 'index.html'), renderArchive(dates), 'utf-8');
@@ -34,16 +35,27 @@ export async function publishWeb(webDir, issue, meta, { landing = renderLanding 
 
   const entries = [];
   for (const day of dates.slice(0, 30)) {
-    entries.push(entryFromArchive(await readFile(join(webDir, 'archive', `${day}.html`), 'utf-8'), day));
+    entries.push(entryFromArchive(await readFile(join(webDir, 'archive', `${day}.html`), 'utf-8'), day, { imported: day < FORK_START }));
   }
   const updated = entries.map((entry) => entry.updated).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
   await writeFile(join(webDir, 'feed.xml'), renderFeed(entries, { updated }), 'utf-8');
 }
 
+// Archives before the fork was synchronized came from the upstream project.
+const FORK_START = '2026-12-19';
+
 // The product page again from latest.json, without a new issue (after a design change: rebuild-home.js).
 export async function rebuildHome(webDir, { landing = renderLanding } = {}) {
   const data = JSON.parse(await readFile(join(webDir, 'latest.json'), 'utf-8'));
   await writeHome(webDir, data, await archiveDates(webDir), landing);
+}
+
+export function latestUrl(webDir, data) {
+  if (existsSync(join(webDir, 'archive', `${data.date}.html`))) return `${SITE}archive/${data.date}.html`;
+  // Today's imported upstream issue has not been published by this fork yet.
+  return data.date === new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date())
+    ? `${SITE}latest/`
+    : data.url?.startsWith(SITE) ? data.url : `${SITE}latest/`;
 }
 
 async function writeHome(webDir, data, dates, landing) {
@@ -87,7 +99,7 @@ export function missingNames(missing) {
 const SOURCE_KEYS = ['builders', 'tweets', 'blogs', 'hackernews', 'techmeme', 'reddit', 'papers', 'models', 'github', 'products', 'chinese', 'podcasts'];
 
 // Plain data, no HTML: the homepage renders it in its own type. Same numbers as the issue header.
-// Fields are only ever added: the author's homepage (qinxujunai.github.io, scripts/signal.mjs) reads this.
+// Fields are only ever added; downstream homepage integrations may read this.
 export function latestJson(issue, meta) {
   const stats = meta.stats || {};
   return {
@@ -100,7 +112,7 @@ export function latestJson(issue, meta) {
     headline: issue.headline,
     intro: issue.intro || '',
     tldr: (issue.tldr || []).slice(0, 3),
-    url: `https://qinxujunai.github.io/ai-signal/archive/${meta.ymd}.html`,
+    url: `${SITE}archive/${meta.ymd}.html`,
     // Items fetched per source, and sources that failed that day (names only, as the issue footer shows them).
     sources: Object.fromEntries(SOURCE_KEYS.filter((k) => Number.isFinite(stats[k])).map((k) => [k, stats[k]])),
     missing: missingNames(meta.missing),

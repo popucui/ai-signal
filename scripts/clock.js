@@ -2,15 +2,15 @@
 // AI Signal — Beijing-time clock for the daily run.
 //
 // GitHub's scheduler can start a job hours late (09:41 ran at 14:32 on 2026-10-22), so the workflow is
-// scheduled from 04:07 on; the first run to start waits here until 09:35, builds the issue, then waits
-// until 10:00:00 to send.
+// scheduled from 04:07 on; the first run to start waits here until 09:05, builds the issue, then waits
+// until 09:30:00 to send.
 //
-//   node clock.js until 09:35            print milliseconds until that Beijing time today (0 if past)
-//   node clock.js wait 10:00             sleep until that Beijing time today (returns at once if past)
-//   node clock.js reachable 09:35 320    exit 0 if that time is at most N minutes away (or already past)
+//   node clock.js until 09:05            print milliseconds until that Beijing time today (0 if past)
+//   node clock.js wait 09:30             sleep until that Beijing time today (returns at once if past)
+//   node clock.js reachable 09:05 320    exit 0 if that time is at most N minutes away (or already past)
 //   node clock.js today                  print today's Beijing date, YYYY-MM-DD
 //   node clock.js tomorrow               print tomorrow's Beijing date
-//   node clock.js window 10:00 11:30     exit 0 if now is within [from, to) Beijing time
+//   node clock.js window 09:30 11:00     exit 0 if now is within [from, to) Beijing time
 
 const TZ = 'Asia/Shanghai';
 
@@ -52,7 +52,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (cmd === 'until') console.log(msUntil(time));
   else if (cmd === 'today') console.log(beijingDate());
   else if (cmd === 'tomorrow') console.log(beijingTomorrow());
-  else if (cmd === 'window') process.exit(inWindow(time, minutes) ? 0 : 1); // window 10:00 11:30
+  else if (cmd === 'window') process.exit(inWindow(time, minutes) ? 0 : 1); // window 09:30 11:00
   else if (cmd === 'reachable') process.exit(msUntil(time) <= Number(minutes) * 60_000 ? 0 : 1);
   else if (cmd === 'wait') {
     const ms = msUntil(time);

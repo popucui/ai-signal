@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-**提交者只有他一个人（2026-11-02 他的要求，所有仓库、以后每一次）**：作者和提交者都只能是 `qinxujunai <266454737+qinxujunai@users.noreply.github.com>`。智能体（Claude、Codex 等）、定时任务（不用 `github-actions[bot]`）、合并都一样；提交说明里不加 `Co-Authored-By`、`Claude-Session` 或任何工具署名。不要在网页上点合并（会让 GitHub 成为提交者），在本地合并后推送。2026-11-02 已把全部历史统一改成这一个署名（文件内容不变）；文档里引用的旧提交编号对照见 `COMMIT-MAP-2026-11-02.txt`。版本标签也已于同日移到改写后的对应提交（名字不变；带说明的标签保留原说明和日期，标注人为 qinxujunai），Release 和附件不变。
+本仓库是 `qinxujunai/ai-signal` 的 fork；2026-12-18 已同步上游 `master`（`4f018bd`）。本节以下保留上游的设计决策与历史，供维护参考；其中上游作者专属的个人主页和提交署名要求不适用于本仓库。本仓库每天北京时间 **09:30** 发送，环境 `daily-wake` 等待 1330 分钟后约 **07:40** 唤醒，**09:05** 收集与编辑，09:47 起补发。站点为 `https://blog.popucui.com/ai-signal/`（GitHub Pages 自定义域名），每日发布使用 `github-actions[bot]` 身份，保留 Co-Authored-By 署名。
 
 AI Signal：计划每天北京时间 10:00 发出的 AI 简报，发到邮箱，同时发布网页版（GitHub Pages，`docs/`）。任务延迟时补发；阅读时长随内容变化。
 

@@ -15,9 +15,9 @@ import * as cheerio from 'cheerio';
 import { BACK_SCRIPT } from './back.js';
 import { sourceSummary } from './render.js';
 
-export const SITE = 'https://qinxujunai.github.io/ai-signal/';
-const REPO = 'https://github.com/qinxujunai/ai-signal';
-const AUTHOR = 'https://qinxujunai.github.io/';
+export const SITE = 'https://blog.popucui.com/ai-signal/';
+const REPO = 'https://github.com/popucui/ai-signal';
+const AUTHOR = 'https://github.com/popucui';
 const PROMPT = `${REPO}/blob/master/scripts/remix-digest.js`;
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -398,7 +398,7 @@ function hero(d, run) {
   const pct = (n) => `${Math.max(3, Math.min(100, Math.round((n / (scanned || 1)) * 100)))}%`;
   const summary = sourceSummary(d.sources);
   const missing = (d.missing || []).length ? `当天没取到：${esc(d.missing.join('、'))}，已在当期页脚注明。` : '';
-  const story = run.count ? `网页存档从 ${dayLabel(run.first)}起，${run.daily ? `已连续 ${run.count} 期，一天没断` : `共 ${run.count} 期`}。` : '';
+  const story = run.count ? `网页存档含上游项目的 ${run.count} 期历史简报。` : '';
   return `<section class="hero" aria-labelledby="top">
   <div class="wrap hero-copy">
     <p class="label">中文 AI 日报</p>
@@ -406,7 +406,7 @@ function hero(d, run) {
     <p class="hero-sub">每天一页，看懂 AI 的变化。</p>
     <p class="hero-desc">每天从全球 ${KINDS} 类 AI 信源里挑出约 30 条重要消息，用中文写清楚，每一条都能点回原文。</p>
     <div class="actions"><a class="btn" href="latest/">阅读最新一期</a><a class="go" href="#approach">看看它怎么做 ↓</a></div>
-    <p class="hero-meta">计划每天 10:00 更新 · 免费 · 无广告 · 代码开源</p>
+    <p class="hero-meta">计划每天 09:30 更新 · 免费 · 无广告 · 代码开源</p>
   </div>
   <div class="wrap stage">
     <div class="glass">
@@ -439,8 +439,8 @@ function why(stats, run) {
   // candidates that reach the model, which each source caps at its top few: it is not the volume of AI news.
   const perDay = stats ? `每天约 ${stats.scanned} 条候选内容` : '每天几十条候选内容';
   const perDayNote = stats
-    ? `已存档的 ${stats.count} 期（${dayLabel(run.first)}至${dayLabel(run.last)}）里，平均每天有 ${stats.scanned} 条候选内容进入筛选，入选 ${stats.picked} 条。`
-    : '每天都有几十条候选内容进入筛选。';
+    ? `上游 ${dayLabel(run.first)}至${dayLabel(run.last)}的 ${stats.count} 期历史简报里，平均每天有 ${stats.scanned} 条候选内容进入筛选，入选 ${stats.picked} 条。`
+    : '上游已存档的简报里，平均每天有几十条候选内容进入筛选。';
   const names = ['OpenAI', 'Anthropic', 'Google DeepMind', 'Hacker News', 'Reddit', 'GitHub', 'Hugging Face', 'X', 'Techmeme', 'Product Hunt', 'Qwen', '量子位', '36氪'];
   return `<section class="band alt" id="why" aria-labelledby="why-h"><div class="wrap">
   <p class="label">为什么做</p>
@@ -524,7 +524,7 @@ function editor() {
         <div><dt>模式</dt><dd>深度思考，JSON 输出</dd></div>
         <div><dt>输入</dt><dd>标题、热度和摘要<small>摘要最多 160–420 字，因信源而异；Hacker News 和 Techmeme 只有标题；播客读逐字稿前 9000 字</small></dd></div>
         <div><dt>输出</dt><dd>素材编号和中文文字<small>链接由程序按编号填入</small></dd></div>
-        <div><dt>调用</dt><dd>每天 09:35，1 次<small>JSON 无法解析时重试 1 次</small></dd></div>
+        <div><dt>调用</dt><dd>每天 09:05，1 次<small>JSON 无法解析时重试 1 次</small></dd></div>
         <div><dt>用时</dt><dd class="num">${EDIT.min}–${EDIT.max} 秒<small>deepseek-flash，${EDIT.since}至${PUNCT.asOf}的 ${EDIT.runs} 次运行</small></dd></div>
       </dl>
       <h3 class="asks-t">选稿三问</h3>
@@ -548,11 +548,11 @@ function editor() {
 
 function architecture() {
   const steps = [
-    ['08:10', '闹钟', '前一天发完就给今天定好闹钟，到点启动并认领当天；04:07 起每 20 分钟一次的定时任务作后备。', 'relay.js'],
-    ['09:35', '收集', `并行读取 ${KINDS} 类信源，各取最近的新内容，去掉 60 天内发过的，用时 1–3 秒。`, 'prepare-digest.js'],
-    ['09:35', '编辑', '素材编号后交给 DeepSeek，拿回 JSON，再由程序回填链接和数字。', 'remix-digest.js'],
-    ['10:00', '发送', '邮件经 QQ 邮箱 SMTP 发出。', 'deliver.js'],
-    ['10:00', '发布', '更新首页、当期、往期、RSS 和 latest.json，由 GitHub Pages 托管。', 'publish.js'],
+    ['07:40', '闹钟', '前一天发完就给今天定好闹钟，到点启动并认领当天；04:07 起每 20 分钟一次的定时任务作后备。', 'relay.js'],
+    ['09:05', '收集', `并行读取 ${KINDS} 类信源，各取最近的新内容，去掉 60 天内发过的，用时 1–3 秒。`, 'prepare-digest.js'],
+    ['09:05', '编辑', '素材编号后交给 DeepSeek，拿回 JSON，再由程序回填链接和数字。', 'remix-digest.js'],
+    ['09:30', '发送', '邮件经 QQ 邮箱 SMTP 发出。', 'deliver.js'],
+    ['09:30', '发布', '更新首页、当期、往期、RSS 和 latest.json，由 GitHub Pages 托管。', 'publish.js'],
   ];
   return `<section class="band dark" id="how" aria-labelledby="how-h"><div class="wrap">
   <p class="label">技术架构</p>
@@ -562,9 +562,9 @@ function architecture() {
     <li><time class="num">${t}</time><span class="node" aria-hidden="true"></span><div class="body"><h3>${h}</h3><p>${p}</p><code>${f}</code></div></li>`).join('')}
   </ol>
   <dl class="facts">
-    <div><dt>准点</dt><dd>计划每天 10:00 发出，可能延迟。截至 ${PUNCT.asOf}，${PUNCT.since}起的 ${PUNCT.days} 天里，${PUNCT.onTime} 天在 10:00:00 发出；${PUNCT.late}。<a href="${REPO}/actions/workflows/daily.yml">每次运行记录</a>公开可查。</dd></div>
+    <div><dt>准点</dt><dd>计划每天 09:30 发出，可能延迟。每日闹钟和多次备用调度机制来自<a href="https://github.com/qinxujunai/ai-signal">上游 AI Signal</a>；<a href="${REPO}/actions/workflows/daily.yml">本仓库运行记录</a>公开可查。</dd></div>
     <div><dt>费用</dt><dd>GitHub Actions 和 Pages 对公开仓库免费；模型按 DeepSeek 的用量计费，每天 1 次调用，解析失败时多 1 次。</dd></div>
-    <div><dt>数据接口</dt><dd><a href="latest.json">latest.json</a>：当期的期号、标题、三条要点、信源统计和链接。作者的个人主页每天读取它。</dd></div>
+    <div><dt>数据接口</dt><dd><a href="latest.json">latest.json</a>：当期的期号、标题、三条要点、信源统计和链接。</dd></div>
     <div><dt>源代码</dt><dd><a href="${REPO}">GitHub</a>，MIT 许可，可以自己部署一份。网站不加载外部字体、脚本和统计代码，也不收集邮箱。</dd></div>
   </dl>
 </div></section>`;
@@ -649,7 +649,7 @@ ${compare()}
 ${correction()}
 ${begin(run)}
 </main>
-<footer class="foot"><div class="wrap"><span>AI Signal · MIT 许可 · 由 <a href="${AUTHOR}">秦徐俊</a> 制作</span><nav aria-label="页脚"><a href="${REPO}">源代码</a><a href="feed.xml">RSS</a><a href="latest.json">latest.json</a><a href="archive/">往期</a></nav></div></footer>
+<footer class="foot"><div class="wrap"><span>AI Signal · MIT 许可 · 由 <a href="${AUTHOR}">Jack</a> 制作</span><nav aria-label="页脚"><a href="${REPO}">源代码</a><a href="feed.xml">RSS</a><a href="latest.json">latest.json</a><a href="archive/">往期</a></nav></div></footer>
 </body>
 </html>
 `;
@@ -672,14 +672,14 @@ export function renderFeed(entries, { updated = new Date().toISOString() } = {})
   <link rel="self" href="${SITE}feed.xml"/>
   <id>${SITE}</id>
   <updated>${esc(updated)}</updated>
-  <author><name>秦徐俊</name><uri>${AUTHOR}</uri></author>
+  <author><name>Jack</name><uri>${AUTHOR}</uri></author>
 ${items}
 </feed>
 `;
 }
 
 // Title and summary of an archived issue, read from its HTML.
-export function entryFromArchive(html, ymd) {
+export function entryFromArchive(html, ymd, { imported = false } = {}) {
   const $ = cheerio.load(String(html));
   const title = ($('h1').first().text() || $('title').text().split(' · ')[0] || ymd).replace(/\s+/g, ' ').trim();
   const summary = ($('meta[name="description"]').attr('content') || '').trim();
@@ -687,5 +687,6 @@ export function entryFromArchive(html, ymd) {
   // midnight UTC is a date-only placeholder, not a claim of publication time.
   const recorded = $('meta[name="ai-signal-updated-at"]').attr('content') || '';
   const updated = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(recorded) && !Number.isNaN(Date.parse(recorded)) ? recorded : `${ymd}T00:00:00Z`;
-  return { title, summary, url: `${SITE}archive/${ymd}.html`, updated };
+  const base = imported ? 'https://qinxujunai.github.io/ai-signal/' : SITE;
+  return { title, summary, url: `${base}archive/${ymd}.html`, updated };
 }

@@ -2,12 +2,11 @@
 
 # AI Signal · 信号
 
-**计划每天北京时间 10:00 发出，一封几分钟读完的 AI 简报。**
+**计划每天北京时间 09:30 发出，一封几分钟读完的 AI 简报。**
 
-> AI 的消息每天成百上千。难的不是看到，是分清哪些可信、哪些值得看；GitHub 上的好项目，我也想第一时间知道它能解决什么问题。所以我让它每天替我读一遍。
-> —— 秦徐俊
+本仓库同步自 [qinxujunai/ai-signal](https://github.com/qinxujunai/ai-signal)，保留其内容策展与准点调度机制，发送时间改为 09:30。
 
-🌐 **[qinxujunai.github.io/ai-signal](https://qinxujunai.github.io/ai-signal/)** · [今天这期](https://qinxujunai.github.io/ai-signal/latest/) · [往期](https://qinxujunai.github.io/ai-signal/archive/) · [RSS](https://qinxujunai.github.io/ai-signal/feed.xml) · [更新日志](CHANGELOG.md)
+🌐 **[blog.popucui.com/ai-signal](https://blog.popucui.com/ai-signal/)** · [最新一期](https://blog.popucui.com/ai-signal/latest/) · [往期](https://blog.popucui.com/ai-signal/archive/) · [RSS](https://blog.popucui.com/ai-signal/feed.xml) · [更新日志](CHANGELOG.md)
 
 ## 每天读什么
 X 上的 AI builder、Hacker News、Techmeme、Reddit（经 [AINews](https://www.latent.space/s/ainews) 汇总）、Hugging Face 论文热榜和热门模型、GitHub 趋势、Product Hunt、OpenAI / Anthropic / Google DeepMind / Qwen 等官方博客、量子位和 36氪。抓取与筛选数量因信源和当天内容变化，以每期实际标注为准。
@@ -34,9 +33,9 @@ X 上的 AI builder、Hacker News、Techmeme、Reddit（经 [AINews](https://www
 
 ## 怎么做到准点
 GitHub 的定时任务在高峰期会晚好几个小时（2026-10-22 定在 09:41 的任务 14:32 才开始），还常被丢掉（每天 22 次只启动 3–5 次，2026-11-03 上午一次都没启动）。所以：
-- **前一天定闹钟**：发出当天这期的那次运行，马上给第二天派发一次运行（`scripts/relay.js`）。它的第一个任务停在环境 `daily-wake` 里，等待计时器 22 小时 10 分，约 08:10 醒来；等待时不占运行机器。
-- **定时任务作后备**：北京时间 04:07 到 09:47 每 20 分钟排一次；闹钟和定时任务谁先启动谁认领当天。
-- 认领的任务等到 09:35 收集素材、编辑，再等到 **10:00:00** 发送；后面启动的任务看到当天已发就退出；10:00 之后才启动的任务立刻补发。
+- **前一天定闹钟**：发出当天这期的那次运行，马上给第二天派发一次运行（`scripts/relay.js`）。它的第一个任务停在环境 `daily-wake` 里，等待计时器 22 小时 10 分，约 07:40 醒来；等待时不占运行机器。
+- **定时任务作后备**：北京时间 04:07 到 09:17 每 20 分钟排一次；闹钟和定时任务谁先启动谁认领当天。
+- 认领的任务等到 09:05 收集素材、编辑，再等到 **09:30:00** 发送；后面启动的任务看到当天已发就退出；09:30 之后才启动的任务立刻补发。
 - 要停掉闹钟，在 Actions 里取消正在等待的「relay for 日期」那次运行。
 
 ## 怎么工作
@@ -46,7 +45,7 @@ remix-digest.js     编号 → DeepSeek 编辑（JSON）→ 回填链接与数�
 publish.js          网站：主页（site.js）、latest/、archive/、feed.xml、latest.json，GitHub Pages 从 docs/ 发布
 rebuild-home.js     不出新一期，按 latest.json 重建主页（改了主页设计时用）
 deliver.js          QQ SMTP 发送，主题是当天的标题
-clock.js            北京时间：等到 09:35、等到 10:00
+clock.js            北京时间：等到 09:05、等到 09:30
 ```
 
 ## 配置

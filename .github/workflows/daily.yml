@@ -1,6 +1,6 @@
 name: AI Signal daily issue
 
-# The issue lands at 10:00:00 Beijing time.
+# The issue lands at 09:30:00 Beijing time.
 #
 # GitHub's scheduler is late by hours at busy times and drops most runs (22 ticks a day, only 3–5 start; on 2026-11-03
 # none before 10:12), so the cron alone cannot be trusted. Two layers:
@@ -8,17 +8,17 @@ name: AI Signal daily issue
 #  1. An alarm set the day before. Once a run has sent today's issue, scripts/relay.js asks for tomorrow's run: it
 #     dispatches this workflow in mode "relay" with wake=daily-wake. The first job of that run waits in the environment
 #     "daily-wake", whose wait timer (22 h 10 min; repository Settings -> Environments) holds no runner and no lock and
-#     ends at about 08:10 the next morning. The run then claims the day like a scheduled one.
-#  2. The cron as a backup: a run every 20 minutes from 04:07 to 09:47 Beijing, plus late backups. Between 10:00 and
-#     11:30, any scheduled or alarm run that sees today's issue out, and any run that sends it (a manual one too), sets
+#     ends at about 07:40 the next morning. The run then claims the day like a scheduled one.
+#  2. The cron as a backup: a run every 20 minutes from 04:07 to 09:17 Beijing, plus late backups. Between 09:30 and
+#     11:00, any scheduled or alarm run that sees today's issue out, and any run that sends it (a manual one too), sets
 #     tomorrow's alarm if none is set, so the chain repairs itself. Later than that the timer would go off too late.
 #
 # To stop the chain, cancel the waiting "relay for <day>" run. A re-run of an alarm run skips the alarm and goes
 # straight to the issue; a rehearsal (dry_run) never waits for the alarm and has a lock of its own.
 #
-# Whichever run starts first claims the day (the lock is on the job), waits until 09:35, collects and edits, then
-# waits until 10:00:00 and sends. Runs that start afterwards see today's issue on master and stop. A run that starts
-# after 10:00 sends at once. A manual run (workflow_dispatch, mode "now") always sends immediately.
+# Whichever run starts first claims the day (the lock is on the job), waits until 09:05, collects and edits, then
+# waits until 09:30:00 and sends. Runs that start afterwards see today's issue on master and stop. A run that starts
+# after 09:30 sends at once. A manual run (workflow_dispatch, mode "now") always sends immediately.
 # dry_run is a rehearsal: no model key, no mail login, no commit, no waiting.
 #
 # The daily commit also keeps this scheduled workflow from being paused for inactivity.
@@ -28,8 +28,8 @@ run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'relay'
 on:
   schedule:
     - cron: '7,27,47 20-23 * * *' # 04:07–07:47 Beijing
-    - cron: '7,27,47 0-1 * * *'   # 08:07–09:47 Beijing
-    - cron: '17 2,3,5,8 * * *'    # 10:17, 11:17, 13:17, 16:17 Beijing: late backups
+    - cron: '7,27 0,47 0 * * *'   # 08:07–09:17 Beijing
+    - cron: '47 1,2,4,7 * * *'    # 09:47, 10:47, 12:47, 15:47 Beijing: late backups
   workflow_dispatch:
     inputs:
       mode:
@@ -77,7 +77,7 @@ jobs:
       # A rehearsal has a lock of its own, so it can never take the place of a real run waiting for this one.
       group: ${{ inputs.dry_run && 'daily-rehearsal' || 'daily-issue' }}
       cancel-in-progress: false
-    # A run may claim the day up to 5 h before 09:35, then needs ~30 min more; GitHub's cap is 360.
+    # A run may claim the day up to 5 h before 09:05, then needs ~30 min more; GitHub's cap is 360.
     timeout-minutes: 355
     steps:
       # Always the newest master, not the commit the run was queued on: an earlier run may have sent today.
@@ -102,7 +102,10 @@ jobs:
           TIMED=false
           if [ "$EVENT" = "schedule" ] || [ "$MODE" = "relay" ]; then TIMED=true; fi
           echo "timed=$TIMED" >> "$GITHUB_OUTPUT"
-          if [ "$MODE" = "relay" ] && [ "$FOR_DAY" != "$DAY" ]; then
+          if [ "$TIMED" = "true" ] && [ "$DAY" \< "2026-12-19" ]; then
+            echo "This fork starts scheduled delivery on 2026-12-19; today's imported upstream archive is not a local issue."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          elif [ "$MODE" = "relay" ] && [ "$FOR_DAY" != "$DAY" ]; then
             echo "::warning::This alarm is for $FOR_DAY but today is $DAY: it went off at the wrong time (a re-run on a later day, or the environment lost its wait timer). Doing nothing."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           elif [ "$DRY_RUN" = "true" ]; then
@@ -110,16 +113,16 @@ jobs:
           elif [ "$TIMED" = "true" ]; then
             if [ -f "docs/archive/$DAY.html" ]; then
               echo "Today's issue ($DAY) is already out."; echo "skip=true" >> "$GITHUB_OUTPUT"
-            elif ! node scripts/clock.js reachable 09:35 300; then
-              echo "Too early to wait until 09:35; a later run will take today."; echo "skip=true" >> "$GITHUB_OUTPUT"
+            elif ! node scripts/clock.js reachable 09:05 300; then
+              echo "Too early to wait until 09:05; a later run will take today."; echo "skip=true" >> "$GITHUB_OUTPUT"
             else
               echo "This run takes $DAY."
             fi
           fi
 
-      - name: Wait until 09:35 Beijing
+      - name: Wait until 09:05 Beijing
         if: steps.today.outputs.skip != 'true' && steps.today.outputs.timed == 'true' && inputs.dry_run != true
-        run: node scripts/clock.js wait 09:35
+        run: node scripts/clock.js wait 09:05
 
       - name: Install
         if: steps.today.outputs.skip != 'true'
@@ -155,9 +158,9 @@ jobs:
         if: steps.today.outputs.skip != 'true'
         run: cd scripts && node remix-digest.js --file ~/.ai-signal/drafts/feed.json --out ~/.ai-signal/drafts/email.html --json-out ~/.ai-signal/drafts/issue.json --web-dir ../docs --seen ../data/seen.json
 
-      - name: Wait until 10:00 Beijing
+      - name: Wait until 09:30 Beijing
         if: steps.today.outputs.skip != 'true' && steps.today.outputs.timed == 'true' && inputs.dry_run != true
-        run: node scripts/clock.js wait 10:00
+        run: node scripts/clock.js wait 09:30
 
       # Last check right before sending: a manual run may have sent today's issue while this one waited.
       - name: Send
@@ -185,8 +188,8 @@ jobs:
           BRANCH: ${{ github.event.repository.default_branch }}
           DAY: ${{ steps.today.outputs.day }}
         run: |
-          git config user.name "qinxujunai"
-          git config user.email "266454737+qinxujunai@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs data
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "AI Signal $DAY"

@@ -5,8 +5,8 @@
 // the only thing that wakes the daily run. Once today's issue is out, the run that sent it asks for tomorrow's run in
 // advance: a workflow_dispatch of daily.yml in "relay" mode whose first job waits in an environment (WAKE_ENV) with a
 // wait timer. A job waiting on a timer holds no runner and no concurrency lock (measured 2026-11-07: runner null while
-// waiting, started 4 s after the timer). When the timer ends, about 08:10 the next morning, the run claims the day like
-// a scheduled one and waits for 09:35 and 10:00. The cron entries stay as a backup, and between 10:00 and 11:30 any run
+// waiting, started 4 s after the timer). When the timer ends, about 07:40 the next morning, the run claims the day like
+// a scheduled one and waits for 09:05 and 09:30. The cron entries stay as a backup, and between 09:30 and 11:00 any run
 // that sees today's issue out, or sends it, sets one if none is set, so the chain repairs itself.
 //
 //   node relay.js arm --issue-out true|false [--mode now|relay] [--for-day YYYY-MM-DD] [--dry-run true|false]
@@ -16,10 +16,10 @@ import { pathToFileURL } from 'node:url';
 import { beijingDate, beijingTomorrow, inWindow } from './clock.js';
 
 // The environment's wait timer (repository Settings → Environments) is 1330 minutes = 22 h 10 min: an alarm set at
-// 10:00 goes off at 08:10 the next morning, 85 minutes before the issue is edited and 110 before it is sent.
+// 09:30 goes off at 07:40 the next morning, 85 minutes before the issue is edited and 110 before it is sent.
 export const WAKE_ENV = 'daily-wake';
-// Only set it while that timer still lands before the issue is due: set at 11:30 it would go off at 09:40.
-export const ARM_WINDOW = ['10:00', '11:30'];
+// Only set it while that timer still lands before the issue is due: set at 11:00 it would go off at 09:10.
+export const ARM_WINDOW = ['09:30', '11:00'];
 export const relayTitle = (day) => `relay for ${day}`;
 const OPEN = new Set(['queued', 'pending', 'requested', 'waiting', 'in_progress']);
 
