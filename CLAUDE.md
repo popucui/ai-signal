@@ -40,7 +40,7 @@ node deliver.js --file /tmp/digest.html --force
 
 ## 定时调度
 
-- GitHub Actions：`.github/workflows/digest.yml`（每天 UTC 02:00 = 北京时间 10:00）
+- GitHub Actions：`.github/workflows/digest.yml`（每天 UTC 01:30 = 北京时间 09:30）
 - 完全云端运行，无需本地电脑
 
 ## 技术栈

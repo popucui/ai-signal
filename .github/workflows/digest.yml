@@ -2,7 +2,7 @@ name: AI Signal Daily Digest
 
 on:
   schedule:
-    - cron: '0 2 * * *'   # 10:00 Beijing = 02:00 UTC — generate + send
+    - cron: '30 1 * * *'  # 09:30 Beijing = 01:30 UTC — generate + send
   workflow_dispatch:
     inputs:
       stage:
