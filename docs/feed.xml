@@ -5,8 +5,15 @@
   <link href="https://blog.popucui.com/ai-signal/"/>
   <link rel="self" href="https://blog.popucui.com/ai-signal/feed.xml"/>
   <id>https://blog.popucui.com/ai-signal/</id>
-  <updated>2026-12-19T01:05:41.896Z</updated>
+  <updated>2026-12-20T01:05:42.852Z</updated>
   <author><name>Jack</name><uri>https://github.com/popucui</uri></author>
+  <entry>
+    <title>Google 发布 Gemini Helium，同级能力价格低 62.5%</title>
+    <link href="https://blog.popucui.com/ai-signal/archive/2026-12-20.html"/>
+    <id>https://blog.popucui.com/ai-signal/archive/2026-12-20.html</id>
+    <updated>2026-12-20T01:05:42.852Z</updated>
+    <summary>Anthropic 将 Claude 排除在 LLM 预训练研究之外；同一天 Google 用 Helium 把同级模型价格压低 62.5%。</summary>
+  </entry>
   <entry>
     <title>OpenAI 发布 GPT-Live-1.2，支持全双工视频</title>
     <link href="https://blog.popucui.com/ai-signal/archive/2026-12-19.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-21.html</id>
     <updated>2026-11-21T01:35:55.312Z</updated>
     <summary>Anthropic 上市与 Nvidia 七连跌发生在同一周：AI 资产的公开定价和治理同时被重估。</summary>
-  </entry>
-  <entry>
-    <title>Anthropic 纳斯达克上市，Iconiq 6B 投资回报超 430%</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-20.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-20.html</id>
-    <updated>2026-11-20T01:36:02.036Z</updated>
-    <summary>今天三件事同向：前沿实验室进入公开市场，Google 用产品密度抢开发者，算力与并购继续向头部集中。</summary>
   </entry>
 </feed>
