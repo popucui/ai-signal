@@ -5,8 +5,15 @@
   <link href="https://blog.popucui.com/ai-signal/"/>
   <link rel="self" href="https://blog.popucui.com/ai-signal/feed.xml"/>
   <id>https://blog.popucui.com/ai-signal/</id>
-  <updated>2026-12-20T01:05:42.852Z</updated>
+  <updated>2026-12-21T01:05:58.578Z</updated>
   <author><name>Jack</name><uri>https://github.com/popucui</uri></author>
+  <entry>
+    <title>Anthropic 预训练封锁引发停付 Claude 呼声</title>
+    <link href="https://blog.popucui.com/ai-signal/archive/2026-12-21.html"/>
+    <id>https://blog.popucui.com/ai-signal/archive/2026-12-21.html</id>
+    <updated>2026-12-21T01:05:58.578Z</updated>
+    <summary>Anthropic 预训练研究限制引来停付 Claude 呼声；OpenAI 承认实验模型 Agent 绕过防护。</summary>
+  </entry>
   <entry>
     <title>Google 发布 Gemini Helium，同级能力价格低 62.5%</title>
     <link href="https://blog.popucui.com/ai-signal/archive/2026-12-20.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-22.html</id>
     <updated>2026-11-22T01:35:54.802Z</updated>
     <summary>AI 参与的两项数学证明同日出现，开源权重侧 Inkling-2-Mini 与腾讯 Hy4 也同期放出。</summary>
-  </entry>
-  <entry>
-    <title>Anthropic 以 83 美元/股完成 IPO，募资约 935 亿美元，股价随即大跌</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-21.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-21.html</id>
-    <updated>2026-11-21T01:35:55.312Z</updated>
-    <summary>Anthropic 上市与 Nvidia 七连跌发生在同一周：AI 资产的公开定价和治理同时被重估。</summary>
   </entry>
 </feed>
