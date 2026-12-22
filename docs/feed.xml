@@ -5,8 +5,15 @@
   <link href="https://blog.popucui.com/ai-signal/"/>
   <link rel="self" href="https://blog.popucui.com/ai-signal/feed.xml"/>
   <id>https://blog.popucui.com/ai-signal/</id>
-  <updated>2026-12-21T01:05:58.578Z</updated>
+  <updated>2026-12-22T01:05:51.862Z</updated>
   <author><name>Jack</name><uri>https://github.com/popucui</uri></author>
+  <entry>
+    <title>Claude Opus 5.6 智能指数登顶，单任务成本减半</title>
+    <link href="https://blog.popucui.com/ai-signal/archive/2026-12-22.html"/>
+    <id>https://blog.popucui.com/ai-signal/archive/2026-12-22.html</id>
+    <updated>2026-12-22T01:05:51.862Z</updated>
+    <summary>Opus 5.6 登顶智能指数，Anthropic 同日收紧模型用途；OpenAI 推 GPT-6.2 Cyber。</summary>
+  </entry>
   <entry>
     <title>Anthropic 预训练封锁引发停付 Claude 呼声</title>
     <link href="https://blog.popucui.com/ai-signal/archive/2026-12-21.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-23.html</id>
     <updated>2026-11-23T01:35:55.092Z</updated>
     <summary>OpenAI 把 perplexity 摆上评估桌面，Anthropic 在 IPO 前收紧信息口径，能力度量与治理同时变紧。</summary>
-  </entry>
-  <entry>
-    <title>Anthropic 数学家称用 Claude 证出黎曼猜想</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-22.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-22.html</id>
-    <updated>2026-11-22T01:35:54.802Z</updated>
-    <summary>AI 参与的两项数学证明同日出现，开源权重侧 Inkling-2-Mini 与腾讯 Hy4 也同期放出。</summary>
   </entry>
 </feed>
