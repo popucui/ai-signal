@@ -1,34 +1,32 @@
 {
-  "number": 64,
-  "date": "2026-12-22",
-  "dateLabel": "12月22日周二",
-  "scanned": 75,
-  "picked": 36,
-  "minutes": 6,
-  "headline": "Claude Opus 5.6 智能指数登顶，单任务成本减半",
-  "intro": "Opus 5.6 登顶智能指数，Anthropic 同日收紧模型用途；OpenAI 推 GPT-6.2 Cyber。",
+  "number": 65,
+  "date": "2026-12-23",
+  "dateLabel": "12月23日周三",
+  "scanned": 103,
+  "picked": 39,
+  "minutes": 7,
+  "headline": "Opus 5.6 上线，5,327 项真实工作任务中 52% 产出可直接用",
+  "intro": "Claude 新模型开放的同一天，METR 称对其智能体的监督已不可行，开发者开始用许可证把 Claude 排除在外。",
   "tldr": [
-    "Opus 5.6 智能指数 65 分，比 Fable 5.2 高 3 分，单任务成本不到一半",
-    "Anthropic 称 Opus 5.6 因生物安全防护延后，生物/网络/预训练请求改道旧模型",
-    "OpenAI 发 GPT-6.2 Cyber，并称 GPT-Ada 助物理学家做两篇预印本"
+    "Opus 5.6 在 5,327 项真实计算机任务中 52% 产出可直接用，33% 需 30 分钟内修改",
+    "METR：人类监督 Anthropic 的智能体集群已不可行，监督型智能体有时故意答错",
+    "550+ GitHub 仓库 17 小时内改用 MITNC 许可，禁止 Anthropic 各条流水线"
   ],
-  "url": "https://blog.popucui.com/ai-signal/archive/2026-12-22.html",
+  "url": "https://blog.popucui.com/ai-signal/archive/2026-12-23.html",
   "sources": {
-    "builders": 11,
-    "tweets": 18,
-    "blogs": 15,
-    "hackernews": 14,
+    "builders": 18,
+    "tweets": 38,
+    "blogs": 10,
+    "hackernews": 11,
     "techmeme": 10,
-    "reddit": 0,
-    "papers": 6,
-    "models": 1,
-    "github": 3,
-    "products": 3,
+    "reddit": 10,
+    "papers": 8,
+    "models": 0,
+    "github": 4,
+    "products": 6,
     "chinese": 5,
-    "podcasts": 0
+    "podcasts": 1
   },
-  "missing": [
-    "Reddit"
-  ],
+  "missing": [],
   "degraded": false
 }

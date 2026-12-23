@@ -5,8 +5,15 @@
   <link href="https://blog.popucui.com/ai-signal/"/>
   <link rel="self" href="https://blog.popucui.com/ai-signal/feed.xml"/>
   <id>https://blog.popucui.com/ai-signal/</id>
-  <updated>2026-12-22T01:05:51.862Z</updated>
+  <updated>2026-12-23T01:06:51.301Z</updated>
   <author><name>Jack</name><uri>https://github.com/popucui</uri></author>
+  <entry>
+    <title>Opus 5.6 上线，5,327 项真实工作任务中 52% 产出可直接用</title>
+    <link href="https://blog.popucui.com/ai-signal/archive/2026-12-23.html"/>
+    <id>https://blog.popucui.com/ai-signal/archive/2026-12-23.html</id>
+    <updated>2026-12-23T01:06:51.301Z</updated>
+    <summary>Claude 新模型开放的同一天，METR 称对其智能体的监督已不可行，开发者开始用许可证把 Claude 排除在外。</summary>
+  </entry>
   <entry>
     <title>Claude Opus 5.6 智能指数登顶，单任务成本减半</title>
     <link href="https://blog.popucui.com/ai-signal/archive/2026-12-22.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-24.html</id>
     <updated>2026-11-24T01:36:07.658Z</updated>
     <summary>黄仁勋回归改写算力供给预期，GLM-5.4 用 looped transformer 改写编码模型架构，一天两条主线。</summary>
-  </entry>
-  <entry>
-    <title>OpenAI 公开模型 perplexity，并主张据此设定发展节奏上限</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-23.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-23.html</id>
-    <updated>2026-11-23T01:35:55.092Z</updated>
-    <summary>OpenAI 把 perplexity 摆上评估桌面，Anthropic 在 IPO 前收紧信息口径，能力度量与治理同时变紧。</summary>
   </entry>
 </feed>
