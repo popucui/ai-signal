@@ -5,8 +5,15 @@
   <link href="https://blog.popucui.com/ai-signal/"/>
   <link rel="self" href="https://blog.popucui.com/ai-signal/feed.xml"/>
   <id>https://blog.popucui.com/ai-signal/</id>
-  <updated>2026-12-23T01:06:51.301Z</updated>
+  <updated>2026-12-24T01:06:00.446Z</updated>
   <author><name>Jack</name><uri>https://github.com/popucui</uri></author>
+  <entry>
+    <title>Anthropic 内部 agent 规模达员工 10 倍</title>
+    <link href="https://blog.popucui.com/ai-signal/archive/2026-12-24.html"/>
+    <id>https://blog.popucui.com/ai-signal/archive/2026-12-24.html</id>
+    <updated>2026-12-24T01:06:00.446Z</updated>
+    <summary>Claude 用户因拒答与计费反弹，而 Anthropic 内部跑着 10 倍于员工的 agent 部队——两条线都指向可控性。</summary>
+  </entry>
   <entry>
     <title>Opus 5.6 上线，5,327 项真实工作任务中 52% 产出可直接用</title>
     <link href="https://blog.popucui.com/ai-signal/archive/2026-12-23.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-25.html</id>
     <updated>2026-11-25T01:35:51.420Z</updated>
     <summary>Anthropic 跌破 83 美元发行价；GLM-5.4 与 Claude Ship 同日推进 agent 落地。</summary>
-  </entry>
-  <entry>
-    <title>Nvidia 重聘黄仁勋为 CEO，纳斯达克100 当日涨 7%</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-24.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-24.html</id>
-    <updated>2026-11-24T01:36:07.658Z</updated>
-    <summary>黄仁勋回归改写算力供给预期，GLM-5.4 用 looped transformer 改写编码模型架构，一天两条主线。</summary>
   </entry>
 </feed>
