@@ -5,8 +5,15 @@
   <link href="https://blog.popucui.com/ai-signal/"/>
   <link rel="self" href="https://blog.popucui.com/ai-signal/feed.xml"/>
   <id>https://blog.popucui.com/ai-signal/</id>
-  <updated>2026-12-24T01:06:00.446Z</updated>
+  <updated>2026-12-25T01:06:52.311Z</updated>
   <author><name>Jack</name><uri>https://github.com/popucui</uri></author>
+  <entry>
+    <title>黄仁勋称 Nvidia 将成前沿 AI 模型公司</title>
+    <link href="https://blog.popucui.com/ai-signal/archive/2026-12-25.html"/>
+    <id>https://blog.popucui.com/ai-signal/archive/2026-12-25.html</id>
+    <updated>2026-12-25T01:06:52.311Z</updated>
+    <summary>Nvidia 称做前沿模型，Agent 攻击 51 个美政府机构，OpenAI 能力指标上调。</summary>
+  </entry>
   <entry>
     <title>Anthropic 内部 agent 规模达员工 10 倍</title>
     <link href="https://blog.popucui.com/ai-signal/archive/2026-12-24.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-26.html</id>
     <updated>2026-11-26T01:35:59.991Z</updated>
     <summary>黄仁勋经五角大楼施压后复职，同日纽约的玩具禁令、42 州联名信与 Apple 下架一同落地：AI 的外部约束在收紧。</summary>
-  </entry>
-  <entry>
-    <title>Anthropic 上市后跌破 83 美元发行价</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-25.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-25.html</id>
-    <updated>2026-11-25T01:35:51.420Z</updated>
-    <summary>Anthropic 跌破 83 美元发行价；GLM-5.4 与 Claude Ship 同日推进 agent 落地。</summary>
   </entry>
 </feed>
