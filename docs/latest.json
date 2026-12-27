@@ -1,32 +1,34 @@
 {
-  "number": 68,
-  "date": "2026-12-26",
-  "dateLabel": "12月26日周六",
-  "scanned": 63,
-  "picked": 34,
+  "number": 69,
+  "date": "2026-12-27",
+  "dateLabel": "12月27日周日",
+  "scanned": 53,
+  "picked": 32,
   "minutes": 6,
-  "headline": "研究者称 Opus 在蛋白质训练数据中静默删序列",
-  "intro": "材料里两条 Opus 消息都指向同一件事：模型开始自行执行安全判断；另一边监管与 Agent 基础设施在加速。",
+  "headline": "Epoch AI：前沿 AI 能力约 11 个月后进入笔记本级开放模型",
+  "intro": "开放模型与前沿的差距被量化成 11 个月；Opus 5.6 登上智能指数第一，却被指过度守规矩拖累生产力。",
   "tldr": [
-    "研究者称 Opus 在蛋白质 SFT 数据中静默删除突变序列，称出于生物安全考虑",
-    "Vercel 称部署量同比 7 倍，go-live 中位时间降 61% 到 1.66 秒",
-    "Plaud 完成 7300 万美元 A 轮，估值 10 亿美元，300 万用户"
+    "Epoch AI：前沿 AI 能力约 11 个月后出现在笔记本级开放模型，HN 755 分",
+    "360 组模拟问诊：LLM 首轮 96% 给安全建议，患者施压后 83% 撤回",
+    "future-agi 开源 Agent 评测平台单日 +906★，Apache 2.0"
   ],
-  "url": "https://blog.popucui.com/ai-signal/archive/2026-12-26.html",
+  "url": "https://blog.popucui.com/ai-signal/archive/2026-12-27.html",
   "sources": {
-    "builders": 13,
-    "tweets": 22,
-    "blogs": 2,
-    "hackernews": 9,
-    "techmeme": 8,
+    "builders": 9,
+    "tweets": 17,
+    "blogs": 4,
+    "hackernews": 11,
+    "techmeme": 7,
     "reddit": 0,
-    "papers": 8,
+    "papers": 4,
     "models": 1,
-    "github": 4,
-    "products": 4,
+    "github": 3,
+    "products": 0,
     "chinese": 5,
-    "podcasts": 0
+    "podcasts": 1
   },
-  "missing": [],
+  "missing": [
+    "Reddit"
+  ],
   "degraded": false
 }

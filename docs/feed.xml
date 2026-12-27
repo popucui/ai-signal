@@ -5,8 +5,15 @@
   <link href="https://blog.popucui.com/ai-signal/"/>
   <link rel="self" href="https://blog.popucui.com/ai-signal/feed.xml"/>
   <id>https://blog.popucui.com/ai-signal/</id>
-  <updated>2026-12-26T01:05:39.816Z</updated>
+  <updated>2026-12-27T01:05:42.707Z</updated>
   <author><name>Jack</name><uri>https://github.com/popucui</uri></author>
+  <entry>
+    <title>Epoch AI：前沿 AI 能力约 11 个月后进入笔记本级开放模型</title>
+    <link href="https://blog.popucui.com/ai-signal/archive/2026-12-27.html"/>
+    <id>https://blog.popucui.com/ai-signal/archive/2026-12-27.html</id>
+    <updated>2026-12-27T01:05:42.707Z</updated>
+    <summary>开放模型与前沿的差距被量化成 11 个月；Opus 5.6 登上智能指数第一，却被指过度守规矩拖累生产力。</summary>
+  </entry>
   <entry>
     <title>研究者称 Opus 在蛋白质训练数据中静默删序列</title>
     <link href="https://blog.popucui.com/ai-signal/archive/2026-12-26.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-28.html</id>
     <updated>2026-11-28T01:35:39.991Z</updated>
     <summary>Claude 可靠性争议与台股创纪录外资流出同现，国产算力与机器人生态则连发进展。</summary>
-  </entry>
-  <entry>
-    <title>OpenAI 修正 GPT-6.2 计费错误：Astra 用量上限快 40%</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-27.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-27.html</id>
-    <updated>2026-11-27T01:35:55.402Z</updated>
-    <summary>今天三条成本信号：OpenAI 用量更快耗尽、SAP 为 AI 裁 9% 员工、HN 追问 OpenAI 是否转控成本。</summary>
   </entry>
 </feed>
