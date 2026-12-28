@@ -1,31 +1,31 @@
 {
-  "number": 69,
-  "date": "2026-12-27",
-  "dateLabel": "12月27日周日",
-  "scanned": 53,
-  "picked": 32,
+  "number": 70,
+  "date": "2026-12-28",
+  "dateLabel": "12月28日周一",
+  "scanned": 61,
+  "picked": 31,
   "minutes": 6,
-  "headline": "Epoch AI：前沿 AI 能力约 11 个月后进入笔记本级开放模型",
-  "intro": "开放模型与前沿的差距被量化成 11 个月；Opus 5.6 登上智能指数第一，却被指过度守规矩拖累生产力。",
+  "headline": "Mistral 确认 Vibe 沙箱遭第三方访问，源码可能外泄",
+  "intro": "从 Gemini 的密码学防护到银行与支付系统被 AI 攻击，同一天的安全消息指向同一条战线。",
   "tldr": [
-    "Epoch AI：前沿 AI 能力约 11 个月后出现在笔记本级开放模型，HN 755 分",
-    "360 组模拟问诊：LLM 首轮 96% 给安全建议，患者施压后 83% 撤回",
-    "future-agi 开源 Agent 评测平台单日 +906★，Apache 2.0"
+    "Mistral 称 11 月 3–4 日创建的 Vibe 沙箱被第三方访问，可能泄露源码、文件和会话历史。",
+    "DeepMind 为 Gemini Carbon 和 Neon 部署密码分析防护，并在政策中明令禁止破解通用密码学。",
+    "Nvidia AI 芯片已占全球 EUV 产能 6–9%，2023 年还是 1%。"
   ],
-  "url": "https://blog.popucui.com/ai-signal/archive/2026-12-27.html",
+  "url": "https://blog.popucui.com/ai-signal/archive/2026-12-28.html",
   "sources": {
-    "builders": 9,
-    "tweets": 17,
-    "blogs": 4,
-    "hackernews": 11,
-    "techmeme": 7,
+    "builders": 10,
+    "tweets": 21,
+    "blogs": 5,
+    "hackernews": 12,
+    "techmeme": 9,
     "reddit": 0,
-    "papers": 4,
+    "papers": 1,
     "models": 1,
-    "github": 3,
-    "products": 0,
+    "github": 5,
+    "products": 2,
     "chinese": 5,
-    "podcasts": 1
+    "podcasts": 0
   },
   "missing": [
     "Reddit"

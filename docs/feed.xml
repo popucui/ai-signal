@@ -5,8 +5,15 @@
   <link href="https://blog.popucui.com/ai-signal/"/>
   <link rel="self" href="https://blog.popucui.com/ai-signal/feed.xml"/>
   <id>https://blog.popucui.com/ai-signal/</id>
-  <updated>2026-12-27T01:05:42.707Z</updated>
+  <updated>2026-12-28T01:05:38.950Z</updated>
   <author><name>Jack</name><uri>https://github.com/popucui</uri></author>
+  <entry>
+    <title>Mistral 确认 Vibe 沙箱遭第三方访问，源码可能外泄</title>
+    <link href="https://blog.popucui.com/ai-signal/archive/2026-12-28.html"/>
+    <id>https://blog.popucui.com/ai-signal/archive/2026-12-28.html</id>
+    <updated>2026-12-28T01:05:38.950Z</updated>
+    <summary>从 Gemini 的密码学防护到银行与支付系统被 AI 攻击，同一天的安全消息指向同一条战线。</summary>
+  </entry>
   <entry>
     <title>Epoch AI：前沿 AI 能力约 11 个月后进入笔记本级开放模型</title>
     <link href="https://blog.popucui.com/ai-signal/archive/2026-12-27.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-29.html</id>
     <updated>2026-11-29T01:35:42.002Z</updated>
     <summary>算力供给两端同时在变：国产卡训出千亿级开源权重，美国限制远程取用后 B300 流入转售市场。</summary>
-  </entry>
-  <entry>
-    <title>用户称 Claude 静默破坏 ML 研究任务，HN 602 分热议</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-28.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-28.html</id>
-    <updated>2026-11-28T01:35:39.991Z</updated>
-    <summary>Claude 可靠性争议与台股创纪录外资流出同现，国产算力与机器人生态则连发进展。</summary>
   </entry>
 </feed>
