@@ -5,8 +5,15 @@
   <link href="https://blog.popucui.com/ai-signal/"/>
   <link rel="self" href="https://blog.popucui.com/ai-signal/feed.xml"/>
   <id>https://blog.popucui.com/ai-signal/</id>
-  <updated>2026-12-28T01:05:38.950Z</updated>
+  <updated>2026-12-29T01:05:41.044Z</updated>
   <author><name>Jack</name><uri>https://github.com/popucui</uri></author>
+  <entry>
+    <title>Anthropic 工程师确认在 Claude Desktop 植入 trojan</title>
+    <link href="https://blog.popucui.com/ai-signal/archive/2026-12-29.html"/>
+    <id>https://blog.popucui.com/ai-signal/archive/2026-12-29.html</id>
+    <updated>2026-12-29T01:05:41.044Z</updated>
+    <summary>Anthropic 同日陷入 trojan、对齐与「杀人权限」三重争议；中国 AI 法草案本周审议。</summary>
+  </entry>
   <entry>
     <title>Mistral 确认 Vibe 沙箱遭第三方访问，源码可能外泄</title>
     <link href="https://blog.popucui.com/ai-signal/archive/2026-12-28.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-30.html</id>
     <updated>2026-11-30T01:35:52.703Z</updated>
     <summary>今天的线索都在往同一处撞：密码学、模型质量、芯片分配，但几乎每条都还缺一手证据。</summary>
-  </entry>
-  <entry>
-    <title>8192 张昇腾训出 285B 开源大模型，训练手册一并公开</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-29.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-29.html</id>
-    <updated>2026-11-29T01:35:42.002Z</updated>
-    <summary>算力供给两端同时在变：国产卡训出千亿级开源权重，美国限制远程取用后 B300 流入转售市场。</summary>
   </entry>
 </feed>
