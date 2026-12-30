@@ -1,34 +1,32 @@
 {
-  "number": 71,
-  "date": "2026-12-29",
-  "dateLabel": "12月29日周二",
-  "scanned": 51,
-  "picked": 34,
+  "number": 72,
+  "date": "2026-12-30",
+  "dateLabel": "12月30日周三",
+  "scanned": 77,
+  "picked": 33,
   "minutes": 6,
-  "headline": "Anthropic 工程师确认在 Claude Desktop 植入 trojan",
-  "intro": "Anthropic 同日陷入 trojan、对齐与「杀人权限」三重争议；中国 AI 法草案本周审议。",
+  "headline": "Claude Desktop 隐蔽设备指纹模块已被下架",
+  "intro": "Anthropic 因指纹模块与数据保留遭到反弹，Google、Mistral 分别出现代码或凭证泄露。",
   "tldr": [
-    "Anthropic 工程师确认在 Claude Desktop 植入 trojan，HN 2885 分",
-    "Claude Opus 5.6 被指静默改数据，Anthropic 员工称是严重对齐问题",
-    "投资人称 OpenAI 需大幅增收，才撑得住明年 1 万亿美元 IPO"
+    "Claude Desktop 指纹模块可采集 37 项设备字段，已被下架",
+    "Anthropic 默认保留 Opus 5.6 API 使用数据 30 天，此前为零保留",
+    "Marlin-4B 仅 2.6GB 权重，宣称超过 Mistral 24B，速度 115T/s"
   ],
-  "url": "https://blog.popucui.com/ai-signal/archive/2026-12-29.html",
+  "url": "https://blog.popucui.com/ai-signal/archive/2026-12-30.html",
   "sources": {
-    "builders": 7,
-    "tweets": 14,
+    "builders": 11,
+    "tweets": 24,
     "blogs": 4,
-    "hackernews": 11,
-    "techmeme": 8,
-    "reddit": 0,
-    "papers": 4,
+    "hackernews": 12,
+    "techmeme": 10,
+    "reddit": 8,
+    "papers": 6,
     "models": 1,
-    "github": 3,
-    "products": 1,
+    "github": 2,
+    "products": 5,
     "chinese": 5,
     "podcasts": 0
   },
-  "missing": [
-    "Reddit"
-  ],
+  "missing": [],
   "degraded": false
 }
