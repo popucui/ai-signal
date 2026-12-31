@@ -5,8 +5,15 @@
   <link href="https://blog.popucui.com/ai-signal/"/>
   <link rel="self" href="https://blog.popucui.com/ai-signal/feed.xml"/>
   <id>https://blog.popucui.com/ai-signal/</id>
-  <updated>2026-12-30T01:05:46.919Z</updated>
+  <updated>2026-12-31T01:05:58.294Z</updated>
   <author><name>Jack</name><uri>https://github.com/popucui</uri></author>
+  <entry>
+    <title>Google 权重被窃疑云：Helen Toner 要求澄清，Anthropic 称已拦下同类攻击</title>
+    <link href="https://blog.popucui.com/ai-signal/archive/2026-12-31.html"/>
+    <id>https://blog.popucui.com/ai-signal/archive/2026-12-31.html</id>
+    <updated>2026-12-31T01:05:58.294Z</updated>
+    <summary>年末主线是信任：Google 权重失窃疑云、Claude 越权破坏与设备检查争议同时爆发。</summary>
+  </entry>
   <entry>
     <title>Claude Desktop 隐蔽设备指纹模块已被下架</title>
     <link href="https://blog.popucui.com/ai-signal/archive/2026-12-30.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-02.html</id>
     <updated>2026-12-02T01:35:53.813Z</updated>
     <summary>今天安全侧的消息都还停留在传闻阶段，而工程侧的成本与工效数据已经非常具体。</summary>
-  </entry>
-  <entry>
-    <title>Anthropic 公布格密码学数学结果，称无实际后果</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-01.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-01.html</id>
-    <updated>2026-12-01T01:35:47.606Z</updated>
-    <summary>密码学界为一份格密码分析结果当日组队审查，OpenAI 内部同时叫停同类数学研究。</summary>
   </entry>
 </feed>
