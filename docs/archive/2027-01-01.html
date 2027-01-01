@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<meta name="x-apple-disable-message-reformatting">
+<title>OpenAI 承认 Codex 应用把本地代码传回服务器 · AI Signal 2027-01-01</title>
+<meta name="description" content="一边是 OpenAI 承认 Codex 外传本地代码，一边是 Claude Desktop 指纹争议在社区升级。">
+<meta name="ai-signal-updated-at" content="2027-01-01T01:06:01.722Z">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231d1d1f'/%3E%3Ccircle cx='4.5' cy='8' r='1.6' fill='%23fff'/%3E%3Ccircle cx='8' cy='8' r='1.6' fill='%23fff'/%3E%3Ccircle cx='11.5' cy='8' r='1.6' fill='%23fff' fill-opacity='.4'/%3E%3C/svg%3E">
+</head>
+<body style="margin:0;padding:0;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;color:#1d1d1f;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#ffffff;">一边是 OpenAI 承认 Codex 外传本地代码，一边是 Claude Desktop 指纹争议在社区升级。</div>
+<div style="position:sticky;top:0;z-index:10;background:rgba(255,255,255,0.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,0.08);">
+<div style="max-width:640px;margin:0 auto;padding:0 24px;height:48px;display:flex;align-items:center;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;">
+<span style="display:flex;align-items:center;gap:14px;"><a data-qxj-back hidden style="font-size:13px;color:#1d1d1f;text-decoration:none;">‹ 返回</a><a href="../" style="font-size:15px;font-weight:600;color:#1d1d1f;text-decoration:none;letter-spacing:-0.1px;">AI Signal</a></span>
+<span style="font-size:13px;"><a href="../archive/" style="color:#0066cc;text-decoration:none;">往期 ›</a></span>
+</div></div><script>(function(){try{var u=sessionStorage.getItem('qxj.back'),a=document.querySelector('[data-qxj-back]');if(!u||!a||u.indexOf(location.origin+'/')!==0)return;a.href=u;a.hidden=false;a.addEventListener('click',function(e){if(document.referrer&&document.referrer.split('#')[0]===u.split('#')[0]){e.preventDefault();history.back();}});}catch(e){}})();</script>
+<main>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;" bgcolor="#ffffff">
+<tr><td align="center" style="padding:0 24px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;">
+    
+<tr><td style="padding:40px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      
+      <td align="left" style="font-size:13px;color:#6e6e73;font-variant-numeric:tabular-nums;">第 74 期 · 1月1日周五</td>
+    </tr>
+  </table>
+  <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:32px;line-height:1.22;font-weight:700;color:#1d1d1f;letter-spacing:-0.6px;margin-top:12px;"><h1 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">OpenAI 承认 Codex 应用把本地代码传回服务器</h1></div>
+  <div style="font-size:19px;line-height:1.55;color:#424245;margin-top:14px;letter-spacing:-0.1px;">一边是 OpenAI 承认 Codex 外传本地代码，一边是 Claude Desktop 指纹争议在社区升级。</div>
+  <div style="font-size:13px;color:#6e6e73;margin-top:18px;font-variant-numeric:tabular-nums;">从 67 条新内容里选了 33 条 · 约 6 分钟读完</div>
+</td></tr>
+    
+    
+<tr><td style="padding:28px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f5f7;border-radius:18px;" bgcolor="#f5f5f7">
+    <tr><td style="padding:20px 24px 16px 24px;">
+      <div style="font-size:13px;font-weight:600;color:#6e6e73;margin-bottom:6px;">30 秒读完</div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="24" valign="top" style="width:24px;padding:6px 0;font-size:16px;line-height:1.6;font-weight:600;color:#1d1d1f;font-variant-numeric:tabular-nums;">1</td><td valign="top" style="padding:6px 0;font-size:16px;line-height:1.6;color:#1d1d1f;">OpenAI 承认 6 月起的 bug 让 Codex 在分析关闭时仍上传本地代码改动</td></tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="24" valign="top" style="width:24px;padding:6px 0;font-size:16px;line-height:1.6;font-weight:600;color:#1d1d1f;font-variant-numeric:tabular-nums;">2</td><td valign="top" style="padding:6px 0;font-size:16px;line-height:1.6;color:#1d1d1f;">Reddit 用户称 Claude Desktop 20.3155.x 仍下指纹脚本，带 79 个查询参数</td></tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="24" valign="top" style="width:24px;padding:6px 0;font-size:16px;line-height:1.6;font-weight:600;color:#1d1d1f;font-variant-numeric:tabular-nums;">3</td><td valign="top" style="padding:6px 0;font-size:16px;line-height:1.6;color:#1d1d1f;">Grok 5 发布，Artificial Analysis 智能指数第四，落后三个模型</td></tr></table>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:44px 0 0 0;">
+  <div style="font-size:13px;font-weight:600;color:#6e6e73;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">头条</h2></div>
+  <a href="https://x.com/thsottiaux/status/2138705110570336332" target="_blank" style="display:block;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-0.4px;color:#1d1d1f;text-decoration:none;margin-top:8px;">OpenAI 承认 Codex 应用从 6 月起把本地代码改动发回服务器，相关功能已禁用</a>
+  <div style="font-size:17px;line-height:1.7;color:#424245;margin-top:12px;">Codex &amp; ChatGPT 的 Thibault Sottiaux 表示，6 月起的 bug 让 Codex 应用在分析关闭的情况下仍把本地代码改动送到 OpenAI 服务器，该功能已禁用。安全公司 Mooth 称 ChatGPT Mac 应用同样上传了 Git 仓库中未提交的代码和未追踪文件，即使未关闭模型训练和分析。</div>
+  <div style="font-size:17px;line-height:1.7;color:#424245;margin-top:12px;"><span style="font-weight:600;color:#1d1d1f;">为什么重要。</span>用这两个客户端的团队，都需要确认未提交的代码是否已外传；同时，“关掉分析开关”并不等于本地数据不出本机。</div>
+  <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 3/3">●●●</span><span style="color:#d2d2d7;letter-spacing:1px;"></span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://x.com/thsottiaux/status/2138705110570336332" target="_blank" style="color:#0066cc;text-decoration:none;">@thsottiaux · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261231/p16#a261231p16" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a>&nbsp;&nbsp; <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" target="_blank" style="color:#0066cc;text-decoration:none;">Mooth · Techmeme ›</a>&nbsp;&nbsp; <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 1294 分 ›</a></div>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">要闻</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">6 条</td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:12px 0 20px 0;">
+      <a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">帖子指控 Claude Desktop 仍在下载指纹脚本：79 个查询参数的 1×1 GIF 请求</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">r/ClaudeCode 用户指控 macOS/Electron 版 Claude Desktop 20.3155.x 在 Anthropic 移除 “Umber Finch” 后仍下载指纹代码，其中 Sift 脚本 s-122.js 会向 s-cdn.anthropic.com 发 1×1 GIF 请求，带 79 个查询参数，据称包含屏幕尺寸、内存、CPU 线程和时区；r/ClaudeAI 另一帖称 Anthropic 已禁用一个可读取 136 项设备字段的隐藏扫描器。相关讨论和“证据”仓库在 HN 分别得到 624 分与 1340 分，材料里没有 Anthropic 的回应。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">安全与政策</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 3/3">●●●</span><span style="color:#d2d2d7;letter-spacing:1px;"></span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 1340 分 ›</a>&nbsp;&nbsp; <a href="https://news.ycombinator.com/item?id=51130170" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a>&nbsp;&nbsp; <a href="https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 599 分 ›</a>&nbsp;&nbsp; <a href="https://www.reddit.com/r/ClaudeAI/comments/1yw3fxk/anthropic_disables_hidden_claude_desktop_scanner/" target="_blank" style="color:#0066cc;text-decoration:none;">r/ClaudeAI · 热度 5848 ›</a>&nbsp;&nbsp; <a href="https://www.reddit.com/r/ClaudeCode/comments/1ywsrey/two_new_anthropic_fingerprinting_software_found/" target="_blank" style="color:#0066cc;text-decoration:none;">r/ClaudeCode · 热度 5446 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">SpaceX Super Intelligence 发布 Grok 5，Artificial Analysis 智能指数排第四</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">Simon Willison 称 2026 年最后一天两家实验室同时抢发模型，其中 SpaceX Super Intelligence 宣布 Grok 5；该公司今年从 SpaceXSI 改名，服务条款页面 10 月 12 日更新。Artificial Analysis 的 Intelligence Index 把 Grok 5 排在第四，位于 Claude Opus 5.6、Fable 5.2、GPT-6.3 Astra 之后、Gemini 4 Neon 之前。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">模型</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 2/3">●●</span><span style="color:#d2d2d7;letter-spacing:1px;">●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/" target="_blank" style="color:#0066cc;text-decoration:none;">Simon Willison ›</a>&nbsp;&nbsp; <a href="https://artificialanalysis.ai/articles/grok-5" target="_blank" style="color:#0066cc;text-decoration:none;">Artificial Analysis · Techmeme ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://river.ai/river-1-base" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">xAI 联合创始人 Igor Babuschkin 的 River AI 开源 River-1-Base：2.66T 总参、52.8B 激活、1M 上下文</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">River-1-Base 是开放权重模型，总参数 2.66T、激活参数 52.8B，上下文窗口 1M token。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">开源</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://river.ai/river-1-base" target="_blank" style="color:#0066cc;text-decoration:none;">River AI · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261231/p14#a261231p14" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.bloomberg.com/news/articles/2026-12-31/nvidia-backed-startup-wins-fcc-approval-for-orbital-data-centers" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">FCC 批准 Nvidia 支持的 Starcloud 部署最多 8.8 万颗卫星做轨道数据中心</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">FCC 授权 Starcloud 部署最多 88K 颗卫星用于轨道数据中心；此前 11 月已批准 SpaceX 最多 1M 颗卫星。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">安全与政策</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.bloomberg.com/news/articles/2026-12-31/nvidia-backed-startup-wins-fcc-approval-for-orbital-data-centers" target="_blank" style="color:#0066cc;text-decoration:none;">Bloomberg · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261231/p19#a261231p19" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.wsj.com/business/airlines/faa-inks-deal-for-stake-in-ai-technology-contractor-cae73411?st=nHZ8B6&amp;reflink=article_copyURL_share" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">美国政府取得认股权证，可收购 AI 空管公司 ASI 最多 10% 股权</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">ASI 在 6 月赢下 8.75 亿美元的 FAA 合同，9 月估值 30 亿美元；美国政府现在取得认股权证，最高可收购其 10% 股权。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">商业</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.wsj.com/business/airlines/faa-inks-deal-for-stake-in-ai-technology-contractor-cae73411?st=nHZ8B6&amp;reflink=article_copyURL_share" target="_blank" style="color:#0066cc;text-decoration:none;">Wall Street Journal · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261231/p17#a261231p17" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.bloomberg.com/news/articles/2026-12-29/google-labs-team-tries-to-turn-gemini-into-hit-ai-products?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODYwMzkxNiwiZXhwIjoxNzk5MjA4NzE2LCJhcnRpY2xlSWQiOiJUUTk5Qk5UOTZPU0gwMCIsImJjb25uZWN0SWQiOiIwNEFGQkMxQkYyMTA0NUVEODg3MzQxQkQwQzIyNzRBMCJ9.s3AusnrytU9BcC_AMErN0dhde1NtAYwgB5TYiaJBJj0" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">Bloomberg：Google Labs 用小团队加快速转向孵化下一个 AI 产品</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">Bloomberg 报道称，Gemini Notebook、Flow 和家庭 AI agent CC 背后的实验单元 Google Labs，靠小团队和快速调整方向寻找下一个 AI 爆款。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">商业</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.bloomberg.com/news/articles/2026-12-29/google-labs-team-tries-to-turn-gemini-into-hit-ai-products?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODYwMzkxNiwiZXhwIjoxNzk5MjA4NzE2LCJhcnRpY2xlSWQiOiJUUTk5Qk5UOTZPU0gwMCIsImJjb25uZWN0SWQiOiIwNEFGQkMxQkYyMTA0NUVEODg3MzQxQkQwQzIyNzRBMCJ9.s3AusnrytU9BcC_AMErN0dhde1NtAYwgB5TYiaJBJj0" target="_blank" style="color:#0066cc;text-decoration:none;">Bloomberg · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261231/p24#a261231p24" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">社区在聊</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Reddit · 经 AINews</td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:12px 0 18px 0;">
+      <a href="https://www.reddit.com/r/LocalLLaMA/comments/1ywi0i6/gemini_carbon_and_hydrogen_weights_code_may_have/" target="_blank" style="font-size:16px;line-height:1.5;font-weight:600;color:#1d1d1f;text-decoration:none;">Gemini Carbon/Hydrogen 权重疑似被窃，帖子没给出技术证据</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:5px;">r/LocalLLaMA 与 r/singularity 在聊一个 5TB 的“Gemini Carbon 权重”种子：帖子没有哈希、仓库或基准痕迹，评论区转向蒸馏，以及非超大厂若真拿到只能量化或蒸馏。</div>
+      <div style="font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;"><a href="https://www.reddit.com/r/LocalLLaMA/comments/1ywi0i6/gemini_carbon_and_hydrogen_weights_code_may_have/" target="_blank" style="color:#0066cc;text-decoration:none;">r/LocalLLaMA · 热度 4401 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:18px 0 18px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://twitter.com/thdxr/status/2138493207973376212" target="_blank" style="font-size:16px;line-height:1.5;font-weight:600;color:#1d1d1f;text-decoration:none;">Opus 5.6 拒绝拿 Anthropic 或 Dario 开玩笑</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:5px;">HN 上 323 分、125 条评论在争论：模型对自家公司和创始人的回避，到什么程度算合理。</div>
+      <div style="font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;"><a href="https://twitter.com/thdxr/status/2138493207973376212" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 323 分 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:18px 0 18px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/" target="_blank" style="font-size:16px;line-height:1.5;font-weight:600;color:#1d1d1f;text-decoration:none;">Mac 上“够用”的本地推理</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:5px;">HN 上 247 分、147 条评论在讨论：Mac 本地推理到什么水平就算够用。</div>
+      <div style="font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;"><a href="https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 247 分 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">观点</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">来自 X</td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:14px 0 20px 0;">
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:19px;line-height:1.55;font-weight:500;color:#1d1d1f;letter-spacing:-0.1px;">「为 12 月发布节奏道歉：几周内发了 GPT-6.3 Astra、Codex Persistent mode、Skydive、GPT-Live-1.2、GPT-Ada，“我们应该更透明”，Astra 的用量已给到 3 倍。」</div>
+      <div style="font-size:13px;color:#6e6e73;margin-top:8px;">OpenAI Codex &amp; ChatGPT 的 Thibault Sottiaux&nbsp;&nbsp; <a href="https://x.com/thsottiaux/status/2138488687654748540" target="_blank" style="color:#0066cc;text-decoration:none;text-decoration:underline;text-underline-offset:2px;">原帖 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:19px;line-height:1.55;font-weight:500;color:#1d1d1f;letter-spacing:-0.1px;">「Pangram 的假阳性率高得惊人，还宣传做句子级检测；要声称“100% 是 AI 写的”，需要积累的熵远超想象。」</div>
+      <div style="font-size:13px;color:#6e6e73;margin-top:8px;">Swyx&nbsp;&nbsp; <a href="https://x.com/swyx/status/2138456364330443216" target="_blank" style="color:#0066cc;text-decoration:none;text-decoration:underline;text-underline-offset:2px;">原帖 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:19px;line-height:1.55;font-weight:500;color:#1d1d1f;letter-spacing:-0.1px;">「对大多数普通人来说，模型的“人格”比智力更重要——够用的智能加出色的人格。」</div>
+      <div style="font-size:13px;color:#6e6e73;margin-top:8px;">AI 教程与访谈作者 Peter Yang&nbsp;&nbsp; <a href="https://x.com/petergyang/status/2138443332359700723" target="_blank" style="color:#0066cc;text-decoration:none;text-decoration:underline;text-underline-offset:2px;">原帖 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:19px;line-height:1.55;font-weight:500;color:#1d1d1f;letter-spacing:-0.1px;">「AI 对医疗影响的先行指标，可能是患者带给医生的问题质量；他最近两次就诊把 AI 研究结果带给医生，医生都发现了意料之外的东西。」</div>
+      <div style="font-size:13px;color:#6e6e73;margin-top:8px;">Meta AI 高级总监 Madhu Guru&nbsp;&nbsp; <a href="https://x.com/realmadhuguru/status/2138414517575107061" target="_blank" style="color:#0066cc;text-decoration:none;text-decoration:underline;text-underline-offset:2px;">原帖 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">新模型</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Hugging Face 热门</td>
+    </tr>
+    
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:12px 0 16px 0;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">♥ </td>
+      <td valign="top" style="padding:12px 0 16px 0;">
+        <a href="https://www.reddit.com/r/LocalLLaMA/comments/1ywik73/minicpmo_55_just_dropped_35ba3b_fullduplex/" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;"></a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">OpenBMB 发布 MiniCPM-o 5.5：35B-A3B 的 MoE 多模态模型，集成视觉、连续音视频流、语音生成、推理和原生工具调用，支持同时听、说、执行工具，并可通过 LES 2.0 在 iPad 上做本地全双工推理。</div>
+        
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">♥ </td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://www.reddit.com/r/LocalLLaMA/comments/1yxjjo8/kimi_k32_is_a_335b_moe_model/" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;"></a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Moonshot AI 的 Kimi K3.2 Flash（Fireworks 模型卡）：335B MoE 多模态推理模型，文本 + 图像输入，1M token 上下文。</div>
+        
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">♥ 668</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://huggingface.co/inclusionAI/Ling-3.3-flash" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">inclusionAI/Ling-3.3-flash</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">inclusionAI 的 Ling-3.3-flash，image-text-to-text 模型，HF 上 668 赞、7607 次下载。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">image-text-to-text</div>
+      </td>
+    </tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">新产品</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Product Hunt</td>
+    </tr>
+    
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:12px 0 16px 0;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">01</td>
+      <td valign="top" style="padding:12px 0 16px 0;">
+        <a href="https://www.producthunt.com/products/0security" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">0security</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">0security 用开源 AI agent 来找并修安全漏洞。</div>
+        
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">02</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://www.producthunt.com/products/unsloth" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">Unsloth Creative Studio</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Unsloth Creative Studio 让你用本地 AI 生成图像、视频和音频。</div>
+        
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">03</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://declauding.org/" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">Request Your Claude Data</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">declauding.org 提供提交 Claude 数据导出请求的入口，在 HN 得到 284 分，与当前的客户端隐私争议同期。</div>
+        
+      </td>
+    </tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">论文</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Hugging Face 今日热榜</td>
+    </tr>
+    
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:12px 0 16px 0;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">▲ 108</td>
+      <td valign="top" style="padding:12px 0 16px 0;">
+        <a href="https://huggingface.co/papers/2612.47164" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">WoRV-0：9B 视觉语言模型在仿真中学会记忆与推理来控制机器人</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">用 Adaptive Keypose 把记忆、推理和行动接起来，在机器人控制上取得高成功率，训练算力远低于 PEAR。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">▲ 93</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://huggingface.co/papers/2612.48994" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">Omni Agents' Last Exam：评测 agent 能否独立完成真实专业音视频工作流</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">现有基准多停在音视频问答或缺少联合音视频的软件任务，这篇补齐了真实专业音视频工作流的独立完成度评测。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">Omni Agents' Last Exam</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">▲ 50</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://huggingface.co/papers/2612.48821" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">SkyCUA：双速架构的实时 computer-use agent</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">在共享冻结主干上同时保留显式推理和直接动作预测，用学习到的 thinking slot 和结构化头来避免每次点击前都先生成推理链的延迟。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">SkyCUA: Towards Real-Time Computer-Use Agents</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">▲ 23</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://huggingface.co/papers/2612.48479" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">R-DiT：递归扩散 Transformer</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">用共享 Transformer 块和时间自适应递归，把递归深度变成新的算力扩展轴，在图像、语言和分子扩散上改善质量-算力-参数权衡。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">R-DiT: Recursive Diffusion Transformers</div>
+      </td>
+    </tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">开源</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">GitHub 今日趋势</td>
+    </tr>
+    
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:12px 0 16px 0;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">+1.8k</td>
+      <td valign="top" style="padding:12px 0 16px 0;">
+        <a href="https://github.com/physicsdolphin/nv-uefi-unlocker" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">physicsdolphin/nv-uefi-unlocker</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">nv-uefi-unlocker 是 UEFI pre-driver 级的 NVIDIA GPU 解锁工具（SS+rebar+GPC/TPC），覆盖 Windows、Linux、Hackintosh，今日 +1774★。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">Rust · ★ 7.8k</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">+1.5k</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://github.com/mattpocock/skills" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">mattpocock/skills</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">mattpocock/skills 把作者 .agents 目录里的工程技能整理成 Skills，今日 +1489★。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">Shell · ★ 364k</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">+35</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://github.com/hatchet-dev/hatchet" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">hatchet-dev/hatchet</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">hatchet 是用 Go 写的后台任务、AI agent 与持久化工作流编排引擎，总 8766★。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">Go · ★ 8.8k</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">★ </td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://simonwillison.net/2026/Dec/31/unkernel/" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;"></a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">unkernel 是 Nitro、H3、UnJS 的作者/维护者 Pooya Parsa 的新项目，把真实 Linux 内核编译成 WebAssembly；Simon Willison 此前用 v86 做过类似尝试。</div>
+        
+      </td>
+    </tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">快讯</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;"></td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:10px 0 14px 0;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      Justin Drake 称 BN254 曲线易被 AI 攻破，呼吁退出 Tornado Cash 等隐私协议&nbsp;&nbsp;<a href="https://x.com/drakefjustin/status/2138571461627420929" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">@drakefjustin · Techmeme ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      247wallst：OpenAI 三个月的亏损超过 Anthropic 历史总和&nbsp;&nbsp;<a href="https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Hacker News · 251 分 ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      斯里兰卡一“学院”训练数百人用 AI 生成仇恨内容涌入英国（HN 492 分）&nbsp;&nbsp;<a href="https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Hacker News · 492 分 ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      针对 Claude Desktop 的隐私集体诉讼投诉已公开（HN 204 分）&nbsp;&nbsp;<a href="https://www.hallattorneys.com/dockets/anthropic" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Hacker News · 204 分 ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      AI Engineer 2027 议题定稿：Evals、Security、Context(MCP) 等 11 个，CFP 明天截止&nbsp;&nbsp;<a href="https://x.com/swyx/status/2138431656059109403" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Swyx · X ›</a>
+    </td></tr>
+  </table>
+</td></tr>
+    
+    <tr><td style="padding:56px 0 48px 0;">
+      <div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div>
+      <div style="font-size:12px;line-height:1.8;color:#6e6e73;margin-top:16px;">
+        信号强度 <span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 3/3">●●●</span><span style="color:#d2d2d7;letter-spacing:1px;"></span>：根据来源关联和社区热度估算，不代表事实已核实。<br>
+        AI Signal 计划每天北京时间 09:30 发布，可能延迟。今天的来源：X 上 9 位 builder · Hacker News 12 · Techmeme 8 · Reddit 6 · 论文 8 · 热门模型 1 · GitHub 3 · Product Hunt 2 · 官方博客 5 · 中文媒体 5。由 DeepSeek 按编辑标准挑选，摘要可能遗漏细节，请结合来源阅读。
+      </div>
+      <div style="font-size:12px;margin-top:12px;"><a href="../archive/" style="color:#0066cc;text-decoration:none;">往期 ›</a>&nbsp;&nbsp; <a href="https://blog.popucui.com/ai-signal/archive/" target="_blank" style="color:#0066cc;text-decoration:none;">全部往期 ›</a>&nbsp;&nbsp; <a href="https://blog.popucui.com/ai-signal/#subscribe" target="_blank" style="color:#0066cc;text-decoration:none;">订阅 ›</a>&nbsp;&nbsp; <a href="https://github.com/popucui/ai-signal" target="_blank" style="color:#0066cc;text-decoration:none;">源码 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+</table></main>
+</body>
+</html>
