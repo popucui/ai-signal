@@ -1,32 +1,34 @@
 {
-  "number": 74,
-  "date": "2027-01-01",
-  "dateLabel": "1月1日周五",
-  "scanned": 67,
-  "picked": 33,
+  "number": 75,
+  "date": "2027-01-02",
+  "dateLabel": "1月2日周六",
+  "scanned": 75,
+  "picked": 35,
   "minutes": 6,
-  "headline": "OpenAI 承认 Codex 应用把本地代码传回服务器",
-  "intro": "一边是 OpenAI 承认 Codex 外传本地代码，一边是 Claude Desktop 指纹争议在社区升级。",
+  "headline": "2026 年美国初创融资 6185 亿美元，80% 流向 AI",
+  "intro": "资金继续集中在 AI，监管同时在收紧：中国 AI 法草案、Jeffries 呼吁暂停前沿模型，以及 Anthropic 的数据共享事故。",
   "tldr": [
-    "OpenAI 承认 6 月起的 bug 让 Codex 在分析关闭时仍上传本地代码改动",
-    "Reddit 用户称 Claude Desktop 20.3155.x 仍下指纹脚本，带 79 个查询参数",
-    "Grok 5 发布，Artificial Analysis 智能指数第四，落后三个模型"
+    "2026 年美国初创融资 6185 亿美元，80% 流向 AI，超 40% 在 Q1 完成",
+    "中国 AI 法草案把跨行业的「critical AI」划为政府控制对象，并防范模型失控",
+    "LastKV 开源：KV Cache 显存降 90%，1M 上下文吞吐 4.49×，分数保留 95.5%"
   ],
-  "url": "https://blog.popucui.com/ai-signal/archive/2027-01-01.html",
+  "url": "https://blog.popucui.com/ai-signal/archive/2027-01-02.html",
   "sources": {
-    "builders": 9,
-    "tweets": 17,
-    "blogs": 5,
-    "hackernews": 12,
-    "techmeme": 8,
-    "reddit": 6,
-    "papers": 8,
-    "models": 1,
-    "github": 3,
-    "products": 2,
-    "chinese": 5,
+    "builders": 13,
+    "tweets": 29,
+    "blogs": 2,
+    "hackernews": 10,
+    "techmeme": 10,
+    "reddit": 9,
+    "papers": 5,
+    "models": 0,
+    "github": 2,
+    "products": 8,
+    "chinese": 0,
     "podcasts": 0
   },
-  "missing": [],
+  "missing": [
+    "量子位"
+  ],
   "degraded": false
 }
